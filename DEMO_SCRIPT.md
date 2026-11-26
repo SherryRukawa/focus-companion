@@ -1,0 +1,43 @@
+# Focus Familiar: demo video script (under 3 minutes)
+
+Target length: about 2 minutes 30 seconds. Record a screen capture with
+voiceover. Keep it to one take per section if possible.
+
+## 0:00 - 0:15 Hook
+Show the ghost in the Witch costume with the timer at 60:00.
+Say: "This is Focus Familiar. A focus timer with a little ghost who
+dresses for the job. The costume tells you the mode before you read
+a single word."
+
+## 0:15 - 0:50 The timer
+Click Start on the 60/10 preset. Show the countdown and the progress bar.
+Say: "It starts with my own study format, 60 minutes of focus and 10
+minutes of break, plus the classic 25 and 5, deep work 50 and 10, and
+custom lengths. Pause, resume, reset, all there."
+Cut to the break: show the ghost change into the Pumpkin costume.
+Say: "When focus ends, the ghost changes costume and the break begins.
+No reading required."
+
+## 0:50 - 1:30 Treats and the wardrobe
+Show the stats row and the wardrobe. Unlock the Pirate costume.
+Say: "Every finished focus session earns a treat. Treats unlock new
+costumes. Pirate costs three, Chef costs five, Wizard costs eight.
+You can wear any costume you own, or leave it on auto and let the
+mode decide. Late at night, the Vampire takes over."
+Show the language toggle switching to Chinese and back.
+
+## 1:30 - 2:00 Streaks and stats
+Show the 28 day streak grid and the stats.
+Say: "Your streaks and totals live in your browser. No account, no
+server, no sign-up. Open it and focus."
+
+## 2:00 - 2:30 How it was built
+Show the repo: the .kiro folder with specs, steering, and hooks.
+Say: "It was built spec first with Kiro. Specs, steering docs, and
+hooks live in the repo, and a hook runs the build check every time a
+file is saved. Focus Familiar, by Sherry Rukawa, for Kiroween 2026."
+
+## B-roll notes
+- Record at 1080p, browser zoom 100 percent.
+- The ghost floats gently. Let it move on camera.
+- Do not show any login screen. There is none.

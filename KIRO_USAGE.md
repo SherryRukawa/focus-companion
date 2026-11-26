@@ -1,0 +1,157 @@
+# How Kiro was used on Focus Familiar
+
+Kiroween 2026, Costume Contest category. This write-up is the honest
+record of what Kiro did on this project and what still needs a signed-in
+Kiro session.
+
+## What Kiro did
+
+### 1. Spec-driven development
+The build followed Kiro's spec workflow, in order:
+- **Steering** (`.kiro/steering/`): `product.md` sets the concept,
+  audience, and hard rules (no backend, no em dashes, public name
+  "Sherry Rukawa", no reuse of earlier projects). `tech.md` sets the
+  stack and commands. `structure.md` sets the file layout.
+- **Requirements** (`.kiro/specs/focus-familiar/requirements.md`):
+  seven requirement groups written as EARS-style statements covering
+  the timer, presets, session flow, costumes, stats, language, and
+  constraints.
+- **Design** (`.kiro/specs/focus-familiar/design.md`): component map,
+  data model, styling direction, sound design, and costume resolution.
+- **Tasks** (`.kiro/specs/focus-familiar/tasks.md`): 17 tasks with
+  checkboxes, checked off as they were completed.
+
+### 2. Hooks
+Two hook files in `.kiro/hooks/`, written in Kiro's v1 hook schema
+(verified against the Kiro docs at kiro.dev):
+- `build-check.json`: runs `npm run build` whenever the agent saves a
+  source file, and prints the live task list at session start.
+- `guards.json`: warns if an em dash appears in the user-facing string
+  table, and warns if `.gitignore` is ever edited to exclude `.kiro`
+  (which would disqualify the entry).
+Command hooks run without consuming credits.
+
+### 3. Steering as working memory
+The steering files were the source of truth during the build. Every
+decision in the code (presets, costume costs, localStorage schema,
+no-em-dash rule) traces back to a line in steering or the spec.
+
+## Kiro CLI sign-in and review pass (Nov 26, 2026)
+
+### Sign-in: succeeded
+The CLI is signed in to Sherry's account. The sign-in went through the
+device flow: Sherry approved the code in her browser ("Request approved.
+Kiro CLI can now access your data in Kiro."), and `kiro-cli whoami`
+reports "Logged in with Builder ID". Account: sherryrukawa9@gmail.com,
+Kiro Free plan, 50 credits, usage resets Nov 30, 2026. CLI version
+3.6.2, installed at `~/.local/bin/kiro-cli` (the shell needs
+`~/.local/bin` on PATH). Kiro CLI sign-in goes through AWS IAM Identity
+Center (view.awsapps.com) because Kiro is an AWS product; that page is
+Kiro's login, not an AWS console account.
+
+Two earlier device codes expired unused before this one: CDQN-HMFR (never
+approved) and FWXV-TQFW (approved by Sherry, but the waiting login
+process had already been stopped, so no session was stored from it).
+Lesson recorded: do not stop a waiting login while she is deciding.
+
+API keys are NOT available on the Free plan (verified from Kiro's own
+docs, Nov 26: API keys need Pro, Pro+, Pro Max, or Power). The device
+flow is the only free CLI route. No paid plan or trial was started.
+
+### Review pass: ran Nov 26, 2026
+One non-interactive CLI run (`kiro-cli chat --no-interactive`, read-only,
+the agent made no file edits) reviewed `src/` against the steering files
+and the spec: code review, accessibility check, and spec compliance
+check. It returned 35 numbered findings. The verdict:
+
+Must fix (all fixed):
+- `todayKey()` used UTC dates, so sessions after 5 PM in Vancouver were
+  recorded on the next day, breaking streaks and day stats. Now uses the
+  local date (`store.ts`).
+- The ticking clock had `aria-live="polite"`, which would announce the
+  time to a screen reader every second. Removed; the phase-change toast
+  now has `role="status"` so only phase changes are announced.
+- No `prefers-reduced-motion` handling. Added a media query that stops
+  the ghost float and the progress-bar transition.
+- The HTML `lang` attribute stayed `en` after switching to Chinese.
+  The app now sets `document.documentElement.lang` on toggle.
+- The phase-change effect could credit a treat twice on a double
+  invocation (Strict Mode in dev). Guarded with a ref, cleared on
+  reset and preset changes.
+
+Should fix (all fixed):
+- Tab title compared against the focus length even during breaks; now
+  compares against the current phase length.
+- Round number did not reset on Reset or preset change; now resets to 1.
+- Ghost mood was derived by comparing translated toast strings, so a
+  language switch mid-session lost the happy face. Toast is now a key,
+  translated at render time.
+- Every chime created a new unclosed `AudioContext`. One shared context
+  is now reused and resumed if suspended.
+- Streak grid cells were plain divs with no screen-reader text. The
+  grid is now a list with a labelled cell per day (date and session
+  count, localized).
+- Toggle buttons had no `aria-pressed`: added to the sound toggle, the
+  preset buttons, and the Auto costume button.
+- The ghost SVG label used the English costume id. It now uses the
+  localized costume name via `ghostLabel()` in `i18n.ts`.
+- The `unlock` handler used a stale closure; now a functional update
+  with the guard and deduction in one step, so a fast double-click
+  cannot deduct twice.
+- Three dead i18n strings (`skipBreak`, `startBreak`, `backToFocus`)
+  were removed; they were defined but never used.
+
+Left as-is (per the review verdict): the narrow start/pause race near
+zero (self-correcting), the shallow merge in `loadState` (fine for a
+local-only app), and the wardrobe card divs (buttons inside are
+reachable). Contrast was checked and passes: muted text on panels is
+about 7.8:1, the orange primary button text is about 7.5:1.
+
+### Test-suite gap: fixed
+The earlier build report said "10/10 store-logic tests pass", but no
+test file existed. That claim is now replaced by a real committed suite:
+`src/lib/store.test.ts`, 12 tests over costumes, presets, local-date
+handling, late-night detection, streak math, and localStorage roundtrip
+(including corrupt data and storage failure), run with `node:test`
+(`npm test`, no extra dependencies; Node does not provide localStorage,
+so the test installs a small in-memory stand-in). Result: 12/12 pass.
+`tsconfig.app.json` now includes the `node` types so `tsc` typechecks
+the test file too. Production build (`tsc + vite`) passes, `oxlint`
+reports 0 errors and the same 2 pre-existing warnings about setState in
+the phase-change effect (by design: the spec puts phase changes in one
+effect). The built page was smoke-tested with `vite preview`: page and
+bundle both return 200.
+
+### Credits used by the review pass
+About **1.26 credits**, summed from the metering entries in the CLI's
+own session file for the review run
+(`~/.kiro/sessions/cli/8a0228be-11c4-40f6-b8d2-b3adc46d1c3b.json`,
+`metering_usage`, five entries totalling 1.2621). That is the session
+file's figure, not the dashboard; the dashboard balance was not
+re-checked here, so treat the dashboard as authoritative. Starting
+point was 0 of 50 used, so roughly 48.7 of 50 should remain, expiring
+with the Nov 30 reset.
+
+### Login attempt, Nov 26, 2026 (failed, no session, 0 credits used)
+An earlier login was attempted in the sandbox with
+`kiro-cli login --license free --social google --use-device-flow`.
+It failed before any sign-in: the OIDC client-registration request
+errored out (`dispatch failure (io error)` reaching
+`oidc.us-east-1.amazonaws.com/client/register`), and the action was
+not retried. No Kiro agent session ran, no credits were spent. The
+sign-in later succeeded through the device flow described above.
+
+## The 4,000 Kiroween credits
+
+First skipped, then reversed the same morning (Nov 26): Sherry wants to
+apply for the 4,000 free Kiroween credits after all ("still apply for
+the free credits"). The request was SUBMITTED Nov 26 (Google Form,
+"Your response has been recorded"; Kiro user ID
+d-9067c98495.946814b8-00e1-703e-9e7b-92cbfeb053b4; Devpost profile name
+changed to HeChen Song first so it matches her ID for the Didit check,
+while her public name stays "Sherry Rukawa"). Pending from her: the
+Didit ID check (selfie + government ID) when the email arrives. The
+Didit email was checked at 9:14 AM Nov 26 (inbox + spam): NOT arrived
+yet. Morning and evening reminder crons are live until she confirms
+the check is done. Credits are reviewed within about 48 business hours;
+redeem the code by Dec 4, 2026; redeemed credits expire Dec 31, 2026.
