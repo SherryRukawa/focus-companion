@@ -1,5 +1,5 @@
 // The ghost companion. One SVG body, costume layers drawn on top.
-// Costume ids: witch, pumpkin, vampire, pirate, chef, wizard.
+// Costume ids: witch, pumpkin, vampire, pirate, chef, wizard, santa, snowman, reindeer.
 
 interface GhostProps {
   costume: string;
@@ -42,12 +42,12 @@ export default function Ghost({ costume, mood, ariaLabel }: GhostProps) {
 
       {/* Eyes */}
       {eyes === 'normal' ? (
-        <>
+        <g className="ghost-eyes">
           <ellipse cx="88" cy="112" rx="9" ry="13" fill="#2b2140" />
           <ellipse cx="132" cy="112" rx="9" ry="13" fill="#2b2140" />
           <circle cx="91" cy="107" r="3" fill="#ffffff" />
           <circle cx="135" cy="107" r="3" fill="#ffffff" />
-        </>
+        </g>
       ) : (
         <>
           <path d="M79 112 Q88 100 97 112" stroke="#2b2140" strokeWidth="4" fill="none" strokeLinecap="round" />
@@ -124,6 +124,52 @@ export default function Ghost({ costume, mood, ariaLabel }: GhostProps) {
           <path d="M108 30 L110 36 L116 36 L111 40 L113 46 L108 42 L103 46 L105 40 L100 36 L106 36 Z" fill="#fbbf24" />
           <path d="M124 52 L125 56 L129 56 L126 59 L127 63 L124 60 L121 63 L122 59 L119 56 L123 56 Z" fill="#fbbf24" />
           <path d="M92 54 L93 57 L96 57 L94 59 L95 62 L92 60 L90 62 L91 59 L89 57 L92 57 Z" fill="#fbbf24" />
+        </g>
+      )}
+
+      {/* Santa hat with white trim and beard */}
+      {costume === 'santa' && (
+        <g>
+          {/* Hat body */}
+          <path d="M110 10 L84 76 Q110 60 136 76 Z" fill="#dc2626" stroke="#991b1b" strokeWidth="3" />
+          {/* Hat brim */}
+          <ellipse cx="110" cy="74" rx="52" ry="12" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="2" />
+          {/* Pompom */}
+          <circle cx="110" cy="10" r="8" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="2" />
+          {/* Beard arc */}
+          <path d="M78 162 Q110 188 142 162" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="2" />
+          <path d="M82 162 Q110 192 138 162 Q128 178 110 182 Q92 178 82 162 Z" fill="#f1f5f9" />
+        </g>
+      )}
+
+      {/* Snowman scarf and carrot nose */}
+      {costume === 'snowman' && (
+        <g>
+          {/* Scarf base */}
+          <rect x="58" y="148" width="104" height="14" rx="7" fill="#dc2626" stroke="#991b1b" strokeWidth="2" />
+          {/* Scarf stripes */}
+          <rect x="70" y="148" width="8" height="14" rx="2" fill="#f1f5f9" opacity="0.6" />
+          <rect x="88" y="148" width="8" height="14" rx="2" fill="#f1f5f9" opacity="0.6" />
+          <rect x="106" y="148" width="8" height="14" rx="2" fill="#f1f5f9" opacity="0.6" />
+          <rect x="124" y="148" width="8" height="14" rx="2" fill="#f1f5f9" opacity="0.6" />
+          {/* Scarf tail hanging down */}
+          <rect x="130" y="156" width="10" height="28" rx="5" fill="#dc2626" stroke="#991b1b" strokeWidth="2" />
+          <rect x="132" y="158" width="6" height="6" rx="2" fill="#f1f5f9" opacity="0.6" />
+          {/* Carrot nose */}
+          <path d="M110 132 L102 138 L110 142 L118 138 Z" fill="#f97316" stroke="#9a3412" strokeWidth="1.5" />
+        </g>
+      )}
+
+      {/* Reindeer antlers and red nose */}
+      {costume === 'reindeer' && (
+        <g>
+          {/* Left antler */}
+          <path d="M72 72 L52 32 M52 32 L40 16 M52 32 L46 20 M52 32 L60 18" stroke="#92400e" strokeWidth="5" fill="none" strokeLinecap="round" />
+          {/* Right antler */}
+          <path d="M148 72 L168 32 M168 32 L180 16 M168 32 L174 20 M168 32 L160 18" stroke="#92400e" strokeWidth="5" fill="none" strokeLinecap="round" />
+          {/* Red nose */}
+          <circle cx="110" cy="134" r="10" fill="#ef4444" stroke="#991b1b" strokeWidth="2" />
+          <circle cx="107" cy="131" r="3" fill="#fca5a5" opacity="0.6" />
         </g>
       )}
     </svg>

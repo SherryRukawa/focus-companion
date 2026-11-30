@@ -4,6 +4,47 @@ Kiroween 2026, Costume Contest category. This write-up is the honest
 record of what Kiro did on this project and what still needs a signed-in
 Kiro session.
 
+## Costume Tier 2 session (Nov 29 redesign follow-up)
+
+Date: after the Nov 29 redesign. Task: implement the Costume Tier 2 spec
+(`.kiro/specs/costume-tier-2/`). Session ran non-interactively via
+`kiro-cli chat`.
+
+What changed:
+- `src/lib/store.ts`: added Santa (15), Snowman (25), Reindeer (40) to
+  COSTUMES. No schema change; old saves load with the new costumes locked.
+- `src/components/Ghost.tsx`: added SVG costume layers for Santa
+  (red hat with white trim and pompom, beard arc), Snowman (striped red
+  scarf, carrot nose), and Reindeer (antlers, red glowing nose).
+- `src/lib/i18n.ts`: added two English-only strings: `wizardExtend`
+  ("Extend 5 minutes") and `wizardExtended` ("Session extended by 5
+  minutes.").
+- `src/App.tsx`: added the Wizard 5-minute extension (once per focus
+  session, button visible only while running in focus mode as Wizard,
+  flag resets on new focus session); added the Vampire dim feature
+  (adds `vampire-dim` class to `<html>` when Vampire is worn and local
+  time is 21:00 to 04:59, rechecked every minute).
+- `src/index.css`: added `.wizard-extend-row` utility and the
+  `html.vampire-dim` rules (deeper darken of background, panel, and
+  vignette).
+- `src/lib/store.test.ts`: 8 new tests covering tier 2 unlock costs,
+  locked-costume guard, treat deduction, old save backward compatibility,
+  Wizard once-per-session flag logic, Wizard button visibility matrix,
+  and Vampire dim window.
+
+Test result: 22/22 pass (was 14/14 before this session).
+Build result: tsc -b and vite build both pass, 0 type errors, 0 lint
+errors (same 2 pre-existing warnings as before).
+
+Deviations from spec: none. Wardrobe previews were not re-done per task
+3 (already complete). No Chinese strings added. No em dashes in any new
+user-facing string.
+
+Credit cost: not readable from the local session files for this run (the
+v3 session format stores no metering total the way the review pass did);
+the Kiro dashboard Usage section is authoritative. For scale, the Nov 26
+review pass used about 1.26 credits.
+
 ## What Kiro did
 
 ### 1. Spec-driven development
@@ -155,3 +196,14 @@ Didit email was checked at 9:14 AM Nov 26 (inbox + spam): NOT arrived
 yet. Morning and evening reminder crons are live until she confirms
 the check is done. Credits are reviewed within about 48 business hours;
 redeem the code by Dec 4, 2026; redeemed credits expire Dec 31, 2026.
+
+## Nov 29 visual redesign (not a Kiro session)
+
+On Nov 29 Sherry asked for a complete UI/UX redesign: the twilight
+cabin illustration as the full-screen background, animated atmosphere,
+a wardrobe modal, synthesized ambient sounds, and the Chinese toggle
+removed entirely. That redesign was built by Muse (her assistant),
+not by a Kiro agent session, and it spent no Kiro credits. It is
+recorded here so the usage record stays honest: the Kiro-built and
+Kiro-reviewed work above is unchanged, and this redesign is separate
+from it.

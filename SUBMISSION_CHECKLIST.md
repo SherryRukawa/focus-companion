@@ -17,31 +17,35 @@ Target: app done by Dec 2, submission filed Dec 3.
 - [x] Local git repo committed
 - [x] Kiro CLI 3.6.2 installed in the build sandbox
 
+- [x] Kiro CLI sign-in done Nov 26 (device flow, sherryrukawa9@gmail.com);
+  review pass done the same day (35 findings, UTC date bug fixed, a11y
+  fixes, 12 store tests, 12/12 pass, build green, about 1.26 credits used)
+- [x] GitHub repo public: https://github.com/SherryRukawa/focus-companion
+  (commit b772321e, 32 files, MIT licence, /.kiro at root)
+- [x] Deployed live Nov 26: https://focus-companion-eo2.pages.dev/
+  (Cloudflare Pages project focus-companion, auto-deploy on; verified
+  loading: Witch ghost, 60:00 timer, presets, stats, wardrobe)
+- [x] README carries the live link
+
 ## Still needs Sherry
 
-- [ ] **Kiro sign-in (before Nov 30, 2026)**: her free Kiro credits expire
-  Nov 30 (Free plan: 0 of 50 credits used). Run `kiro-cli login` in the
-  sandbox, or provide a KIRO_API_KEY through the secure flow. Then the
-  agent runs a Kiro-powered review pass (code review, accessibility check,
-  spec compliance check). Without this, the entry is still valid, but no
-  Kiro agent session has run on the code.
-- [ ] **4,000 Kiroween credits**: she reversed the skip and wants to apply
-  after all. Still needs from her: her Kiro user ID (paste it, the browser
-  cannot read it back) and the Devpost profile-name call (request needs
-  her Devpost name to match her legal name, HeChen Song, for the Didit ID
-  check; public name stays "Sherry Rukawa").
-- [ ] **GitHub push**: `gh` is not logged in here. From the repo folder:
-  `gh repo create focus-familiar --public --source=. --push`
-  (or create the repo on github.com and push manually). The repo must be
-  public with an MIT licence and `/.kiro` at the root.
-- [ ] **Deploy**: Cloudflare Pages, free. Either `npx wrangler pages deploy dist`
-  after `wrangler login`, or drag the `dist/` folder into the Pages dashboard.
-  Record the live link here once it exists: _______________
+- [ ] **4,000 Kiroween credits**: request submitted Nov 26, under review
+  (up to about 48 business hours). The Didit ID check email arrives only
+  after review; do the selfie plus government ID step when it lands.
+  Redeem any code by Dec 4, credits expire Dec 31. Free plan credits
+  (about 48.7 of 50 left) expire Nov 30, 2026.
 - [ ] **Demo video**: record from `DEMO_SCRIPT.md`, under 3 minutes, upload
   to YouTube (unlisted is fine), keep the link.
 - [ ] **Devpost submit** (before Dec 4, 2:00 PM PT): category Costume
   Contest. Needs: public GitHub repo link, working app link, description,
   demo video link, and the Kiro usage write-up (from `KIRO_USAGE.md`).
+  Paste-ready copy is in `DEVPOST_SUBMISSION_DRAFT.md`.
+- [ ] **Optional score lift (judges rated 29/50 on Nov 26)**: a second
+  costume tier at 15, 25, and 40 treats, wardrobe previews, and costumes
+  with functions. The spec is ready in `.kiro/specs/costume-tier-2/` for
+  a real Kiro agent session to implement; it spends her free Kiro credits,
+  so it runs only on her go-ahead. See `KIRO_USAGE.md` for the honest
+  record of what Kiro has done so far.
 
 ## Do not do
 

@@ -7,6 +7,8 @@ The ghost wears a different costume for each session type, and the costume
 is the interface: the mode is readable at a glance. Finish a focus session
 to earn a treat, and spend treats to unlock new costumes.
 
+Try it live: https://focus-companion-eo2.pages.dev/
+
 ## Costumes
 
 - **Witch**: default for focus sessions.
@@ -16,14 +18,21 @@ to earn a treat, and spend treats to unlock new costumes.
 
 ## Features
 
+- A cozy fantasy study room: the twilight cabin illustration as the
+  full-screen background, with twinkling stars, drifting clouds, a
+  flickering candle glow, a lantern glow, and floating fireflies.
+  All animation is CSS, with a reduced-motion fallback.
 - Timer presets: 60/10 (Study with Sherry), 25/5 (Classic), 50/10
   (Deep work), plus custom lengths.
 - Pause, resume, reset, and automatic focus to break switching.
-- Treats and unlockable costumes, saved in localStorage.
+- Treats and unlockable costumes, saved in localStorage. The wardrobe
+  opens as a modal and shows a live ghost preview for every costume.
 - 28 day streak calendar and stats: sessions today, focus minutes
-  today, total focus minutes, day streak.
-- English / Chinese interface toggle.
-- Sound chime at the end of each phase, with a mute toggle.
+  today, total focus minutes, day streak, in a bottom progress bar.
+- English only. The Chinese toggle was removed Nov 29 at Sherry's request.
+- Sound chime at the end of each phase, with a mute toggle, plus
+  synthesized ambient sounds: rain, fireplace, and forest at night.
+  Sounds are made in the browser with WebAudio and never autoplay.
 - No backend, no sign-in, no accounts. Your data stays in your browser.
 
 ## Run it

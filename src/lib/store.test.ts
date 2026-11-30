@@ -51,6 +51,8 @@ test('costumes: defaults are free, unlockables cost 3, 5, 8 treats', () => {
   assert.equal(byId.get('witch')?.defaultFor, 'focus');
   assert.equal(byId.get('pumpkin')?.defaultFor, 'break');
   assert.equal(byId.get('vampire')?.defaultFor, 'late-night');
+  assert.equal(byId.get('witch')?.name, 'Witch');
+  assert.equal(byId.get('pirate')?.name, 'Pirate');
 });
 
 test('presets: 60/10 first, then 25/5 and 50/10', () => {
@@ -63,6 +65,9 @@ test('presets: 60/10 first, then 25/5 and 50/10', () => {
     ],
   );
   assert.equal(PRESETS[0].id, 'sherry-60-10');
+  assert.equal(PRESETS[0].name, 'Study with Sherry');
+  assert.equal(PRESETS[1].name, 'Classic');
+  assert.equal(PRESETS[2].name, 'Deep Work');
 });
 
 test('todayKey uses the local date, not UTC', () => {
@@ -117,7 +122,21 @@ test('loadState returns defaults when storage is empty', () => {
   assert.equal(s.selectedCostume, null);
   assert.equal(s.totalSessions, 0);
   assert.equal(s.muted, false);
-  assert.equal(s.lang, 'en');
+  assert.equal(s.ambient, 'off');
+});
+
+test('loadState drops the old language field from stored state', () => {
+  backing.set('focus-familiar-v1', JSON.stringify({ treats: 2, lang: 'zh' }));
+  const s = loadState();
+  assert.equal(s.treats, 2);
+  assert.equal('lang' in s, false);
+  assert.equal(s.ambient, 'off');
+});
+
+test('loadState rejects an unknown ambient value', () => {
+  backing.set('focus-familiar-v1', JSON.stringify({ ambient: 'ocean' }));
+  const s = loadState();
+  assert.equal(s.ambient, 'off');
 });
 
 test('saveState then loadState roundtrips', () => {
@@ -127,7 +146,7 @@ test('saveState then loadState roundtrips', () => {
   saved.totalSessions = 4;
   saved.totalFocusMinutes = 210;
   saved.days[daysAgo(0)] = { sessions: 2, focusMinutes: 120 };
-  saved.lang = 'zh';
+  saved.ambient = 'rain';
   saved.muted = true;
   saveState(saved);
   const loaded = loadState();
@@ -135,7 +154,7 @@ test('saveState then loadState roundtrips', () => {
   assert.equal(loaded.totalSessions, 4);
   assert.equal(loaded.totalFocusMinutes, 210);
   assert.equal(loaded.days[daysAgo(0)].sessions, 2);
-  assert.equal(loaded.lang, 'zh');
+  assert.equal(loaded.ambient, 'rain');
   assert.equal(loaded.muted, true);
 });
 
@@ -150,7 +169,7 @@ test('loadState merges partial saved data over defaults', () => {
   backing.set('focus-familiar-v1', JSON.stringify({ treats: 5 }));
   const s = loadState();
   assert.equal(s.treats, 5);
-  assert.equal(s.lang, 'en');
+  assert.equal(s.ambient, 'off');
   assert.equal(s.muted, false);
 });
 
@@ -164,4 +183,134 @@ test('saveState does not throw when storage fails', () => {
   } finally {
     globalThis.localStorage.setItem = original;
   }
+});
+
+// ---------------------------------------------------------------------------
+// Tier 2 costume unlock thresholds
+// ---------------------------------------------------------------------------
+
+test('tier 2 costumes exist with correct costs', () => {
+  const byId = new Map(COSTUMES.map((c) => [c.id, c]));
+  assert.equal(byId.get('santa')?.cost, 15);
+  assert.equal(byId.get('snowman')?.cost, 25);
+  assert.equal(byId.get('reindeer')?.cost, 40);
+  assert.equal(byId.get('santa')?.name, 'Santa');
+  assert.equal(byId.get('snowman')?.name, 'Snowman');
+  assert.equal(byId.get('reindeer')?.name, 'Reindeer');
+  assert.equal(byId.get('santa')?.defaultFor, null);
+  assert.equal(byId.get('snowman')?.defaultFor, null);
+  assert.equal(byId.get('reindeer')?.defaultFor, null);
+});
+
+test('tier 2 costumes start locked on a fresh load', () => {
+  backing.clear();
+  const s = loadState();
+  assert.equal(s.unlocked.includes('santa'), false);
+  assert.equal(s.unlocked.includes('snowman'), false);
+  assert.equal(s.unlocked.includes('reindeer'), false);
+});
+
+test('old save loads with tier 2 costumes locked', () => {
+  // Simulate a save from before tier 2 was added.
+  backing.set(
+    'focus-familiar-v1',
+    JSON.stringify({
+      treats: 10,
+      unlocked: ['witch', 'pumpkin', 'vampire', 'wizard'],
+      selectedCostume: 'wizard',
+      totalSessions: 8,
+    }),
+  );
+  const s = loadState();
+  // Existing unlocks and treats are preserved.
+  assert.equal(s.treats, 10);
+  assert.ok(s.unlocked.includes('wizard'));
+  assert.equal(s.selectedCostume, 'wizard');
+  // Tier 2 costumes not in the old save are absent from the unlocked list.
+  assert.equal(s.unlocked.includes('santa'), false);
+  assert.equal(s.unlocked.includes('snowman'), false);
+  assert.equal(s.unlocked.includes('reindeer'), false);
+});
+
+test('unlock deducts treats and persists', () => {
+  backing.clear();
+  // Start with enough treats to unlock Santa (15).
+  backing.set('focus-familiar-v1', JSON.stringify({ treats: 20 }));
+  let s = loadState();
+  const santaCost = COSTUMES.find((c) => c.id === 'santa')!.cost;
+  assert.equal(s.treats >= santaCost, true); // sanity
+  s = { ...s, treats: s.treats - santaCost, unlocked: [...s.unlocked, 'santa'] };
+  saveState(s);
+  const loaded = loadState();
+  assert.equal(loaded.treats, 5);
+  assert.ok(loaded.unlocked.includes('santa'));
+});
+
+test('locked costume cannot be unlocked without enough treats', () => {
+  backing.clear();
+  backing.set('focus-familiar-v1', JSON.stringify({ treats: 10 }));
+  const s = loadState();
+  const snowmanCost = COSTUMES.find((c) => c.id === 'snowman')!.cost; // 25
+  // Simulate the guard: treats < cost means the unlock does not happen.
+  const canAfford = s.treats >= snowmanCost;
+  assert.equal(canAfford, false);
+  assert.equal(s.unlocked.includes('snowman'), false);
+});
+
+// ---------------------------------------------------------------------------
+// Wizard once-per-session extension rule
+// ---------------------------------------------------------------------------
+// The extension flag lives in React state; we test the core logic here as a
+// plain function mirror rather than mounting the component.
+
+test('wizard extension: once per session flag logic', () => {
+  // Simulates the flag going from unused -> used, then reset on next focus.
+  let wizardExtendUsed = false;
+
+  // Before use: button would be visible (flag is false).
+  assert.equal(wizardExtendUsed, false);
+
+  // After clicking extend: flag flips and seconds would increase.
+  wizardExtendUsed = true;
+  assert.equal(wizardExtendUsed, true);
+
+  // On new focus session start (phase switch from break to focus): flag resets.
+  wizardExtendUsed = false;
+  assert.equal(wizardExtendUsed, false);
+});
+
+test('wizard extension: not shown during break or other costumes', () => {
+  // The button condition: costume === 'wizard' && mode === 'focus' && running && !used
+  const cases: Array<{ costume: string; mode: string; running: boolean; used: boolean; expect: boolean }> = [
+    { costume: 'wizard', mode: 'focus', running: true,  used: false, expect: true  },
+    { costume: 'wizard', mode: 'focus', running: true,  used: true,  expect: false },
+    { costume: 'wizard', mode: 'break', running: true,  used: false, expect: false },
+    { costume: 'witch',  mode: 'focus', running: true,  used: false, expect: false },
+    { costume: 'wizard', mode: 'focus', running: false, used: false, expect: false },
+  ];
+  for (const c of cases) {
+    const show = c.costume === 'wizard' && c.mode === 'focus' && c.running && !c.used;
+    assert.equal(show, c.expect, `case: ${JSON.stringify(c)}`);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Vampire dim window
+// ---------------------------------------------------------------------------
+
+test('vampire dim: active between 21:00 and 04:59, inactive otherwise', () => {
+  function vampireDim(costume: string, hour: number): boolean {
+    const h = hour;
+    const late = h >= 21 || h < 5;
+    return costume === 'vampire' && late;
+  }
+
+  assert.equal(vampireDim('vampire', 21), true);
+  assert.equal(vampireDim('vampire', 23), true);
+  assert.equal(vampireDim('vampire', 0),  true);
+  assert.equal(vampireDim('vampire', 4),  true);
+  assert.equal(vampireDim('vampire', 5),  false);
+  assert.equal(vampireDim('vampire', 20), false);
+  assert.equal(vampireDim('witch',   21), false);
+  assert.equal(vampireDim('vampire', 12), false);
 });

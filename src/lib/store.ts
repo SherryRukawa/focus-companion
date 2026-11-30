@@ -1,38 +1,42 @@
 // Focus Familiar: local persistence, costumes, and session records.
-// Everything lives in localStorage. No backend, no accounts.
+// Everything lives in localStorage. No backend, no accounts, no sign-in.
+// English only: the language toggle was removed at Sherry's request.
 
 export type Mode = 'focus' | 'break';
 
 export interface Costume {
   id: string;
-  nameEn: string;
-  nameZh: string;
+  name: string;
   cost: number; // treats needed to unlock; 0 means unlocked by default
   defaultFor: Mode | 'late-night' | null;
 }
 
 export const COSTUMES: Costume[] = [
-  { id: 'witch', nameEn: 'Witch', nameZh: '女巫', cost: 0, defaultFor: 'focus' },
-  { id: 'pumpkin', nameEn: 'Pumpkin', nameZh: '南瓜', cost: 0, defaultFor: 'break' },
-  { id: 'vampire', nameEn: 'Vampire', nameZh: '吸血鬼', cost: 0, defaultFor: 'late-night' },
-  { id: 'pirate', nameEn: 'Pirate', nameZh: '海盗', cost: 3, defaultFor: null },
-  { id: 'chef', nameEn: 'Chef', nameZh: '厨师', cost: 5, defaultFor: null },
-  { id: 'wizard', nameEn: 'Wizard', nameZh: '巫师', cost: 8, defaultFor: null },
+  { id: 'witch', name: 'Witch', cost: 0, defaultFor: 'focus' },
+  { id: 'pumpkin', name: 'Pumpkin', cost: 0, defaultFor: 'break' },
+  { id: 'vampire', name: 'Vampire', cost: 0, defaultFor: 'late-night' },
+  { id: 'pirate', name: 'Pirate', cost: 3, defaultFor: null },
+  { id: 'chef', name: 'Chef', cost: 5, defaultFor: null },
+  { id: 'wizard', name: 'Wizard', cost: 8, defaultFor: null },
+  { id: 'santa', name: 'Santa', cost: 15, defaultFor: null },
+  { id: 'snowman', name: 'Snowman', cost: 25, defaultFor: null },
+  { id: 'reindeer', name: 'Reindeer', cost: 40, defaultFor: null },
 ];
 
 export interface Preset {
   id: string;
-  nameEn: string;
-  nameZh: string;
+  name: string;
   focusMin: number;
   breakMin: number;
 }
 
 export const PRESETS: Preset[] = [
-  { id: 'sherry-60-10', nameEn: 'Study with Sherry 60/10', nameZh: '和 Sherry 一起学习 60/10', focusMin: 60, breakMin: 10 },
-  { id: 'classic-25-5', nameEn: 'Classic 25/5', nameZh: '经典 25/5', focusMin: 25, breakMin: 5 },
-  { id: 'deep-50-10', nameEn: 'Deep work 50/10', nameZh: '深度工作 50/10', focusMin: 50, breakMin: 10 },
+  { id: 'sherry-60-10', name: 'Study with Sherry', focusMin: 60, breakMin: 10 },
+  { id: 'classic-25-5', name: 'Classic', focusMin: 25, breakMin: 5 },
+  { id: 'deep-50-10', name: 'Deep Work', focusMin: 50, breakMin: 10 },
 ];
+
+export type AmbientKind = 'off' | 'rain' | 'fireplace' | 'forest';
 
 export interface DayRecord {
   sessions: number;
@@ -47,7 +51,7 @@ export interface SavedState {
   totalSessions: number;
   totalFocusMinutes: number;
   muted: boolean;
-  lang: 'en' | 'zh';
+  ambient: AmbientKind;
 }
 
 const KEY = 'focus-familiar-v1';
@@ -70,12 +74,19 @@ export function loadState(): SavedState {
     totalSessions: 0,
     totalFocusMinutes: 0,
     muted: false,
-    lang: 'en',
+    ambient: 'off',
   };
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return fallback;
-    return { ...fallback, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw) as Partial<SavedState> & { lang?: unknown; nameZh?: unknown };
+    // Drop fields from the old bilingual state: the app is English only now.
+    delete parsed.lang;
+    const merged: SavedState = { ...fallback, ...parsed };
+    if (merged.ambient !== 'off' && merged.ambient !== 'rain' && merged.ambient !== 'fireplace' && merged.ambient !== 'forest') {
+      merged.ambient = 'off';
+    }
+    return merged;
   } catch {
     return fallback;
   }

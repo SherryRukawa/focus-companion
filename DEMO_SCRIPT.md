@@ -4,7 +4,8 @@ Target length: about 2 minutes 30 seconds. Record a screen capture with
 voiceover. Keep it to one take per section if possible.
 
 ## 0:00 - 0:15 Hook
-Show the ghost in the Witch costume with the timer at 60:00.
+Show the cabin room: the twilight illustration full screen, stars
+twinkling, the ghost in the Witch costume with the timer at 60:00.
 Say: "This is Focus Familiar. A focus timer with a little ghost who
 dresses for the job. The costume tells you the mode before you read
 a single word."
@@ -19,15 +20,17 @@ Say: "When focus ends, the ghost changes costume and the break begins.
 No reading required."
 
 ## 0:50 - 1:30 Treats and the wardrobe
-Show the stats row and the wardrobe. Unlock the Pirate costume.
+Open the wardrobe modal from the top bar. Every costume shows a live
+ghost preview. Unlock the Pirate costume.
 Say: "Every finished focus session earns a treat. Treats unlock new
 costumes. Pirate costs three, Chef costs five, Wizard costs eight.
 You can wear any costume you own, or leave it on auto and let the
 mode decide. Late at night, the Vampire takes over."
-Show the language toggle switching to Chinese and back.
+Open the sound panel and tap the rain sound for a second.
 
 ## 1:30 - 2:00 Streaks and stats
-Show the 28 day streak grid and the stats.
+Show the bottom progress bar, then tap the streak chip to open the
+28 day grid.
 Say: "Your streaks and totals live in your browser. No account, no
 server, no sign-up. Open it and focus."
 
@@ -39,5 +42,6 @@ file is saved. Focus Familiar, by Sherry Rukawa, for Kiroween 2026."
 
 ## B-roll notes
 - Record at 1080p, browser zoom 100 percent.
-- The ghost floats gently. Let it move on camera.
+- The ghost floats gently and blinks. Let it move on camera.
+- The cabin background twinkles and flickers on its own. Let it breathe.
 - Do not show any login screen. There is none.
