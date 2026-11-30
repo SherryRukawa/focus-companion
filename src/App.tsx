@@ -60,7 +60,9 @@ export default function App() {
   const [saved, setSaved] = useState<SavedState>(loadState);
 
   const [presetId, setPresetId] = useState('sherry-60-10');
-  const [customFocus, setCustomFocus] = useState(45);
+  // Custom durations always mirror the selected preset, so the inputs
+  // show the preset's lengths (60/10 on load) instead of stale defaults.
+  const [customFocus, setCustomFocus] = useState(60);
   const [customBreak, setCustomBreak] = useState(10);
   const [mode, setMode] = useState<Mode>('focus');
   const [secondsLeft, setSecondsLeft] = useState(60 * 60);
@@ -78,6 +80,9 @@ export default function App() {
   const [wardrobeOpen, setWardrobeOpen] = useState(false);
   const [soundOpen, setSoundOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // The streak calendar popover is owned here so the top-nav Progress
+  // button can open it, not just scroll to the stats bar.
+  const [calendarOpen, setCalendarOpen] = useState(false);
   const [celebrate, setCelebrate] = useState(false);
   const [notice, setNotice] = useState('');
   // Wizard extension: once per focus session, resets when a new focus session starts.
@@ -213,6 +218,10 @@ export default function App() {
   function pickPreset(id: string) {
     setPresetId(id);
     const p = PRESETS.find((x) => x.id === id);
+    if (p) {
+      setCustomFocus(p.focusMin);
+      setCustomBreak(p.breakMin);
+    }
     setMode('focus');
     setSecondsLeft((p ? p.focusMin : customFocus) * 60);
     setRunning(false);
@@ -340,7 +349,11 @@ export default function App() {
             </button>
             <button
               className="nav-btn"
-              onClick={() => statsBarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })}
+              aria-expanded={calendarOpen}
+              onClick={() => {
+                setCalendarOpen((v) => !v);
+                statsBarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+              }}
             >
               📊 <span>{t('stats')}</span>
             </button>
@@ -481,6 +494,8 @@ export default function App() {
             streak={streak}
             treats={saved.treats}
             days={saved.days}
+            calendarOpen={calendarOpen}
+            onToggleCalendar={setCalendarOpen}
           />
         </div>
 

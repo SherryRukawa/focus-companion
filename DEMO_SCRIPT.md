@@ -23,9 +23,11 @@ No reading required."
 Open the wardrobe modal from the top bar. Every costume shows a live
 ghost preview. Unlock the Pirate costume.
 Say: "Every finished focus session earns a treat. Treats unlock new
-costumes. Pirate costs three, Chef costs five, Wizard costs eight.
-You can wear any costume you own, or leave it on auto and let the
-mode decide. Late at night, the Vampire takes over."
+costumes. Pirate costs three, Chef costs five, Wizard costs eight,
+Santa fifteen, Snowman twenty-five, Reindeer forty. You can wear any
+costume you own, or leave it on auto and let the mode decide. Late at
+night, the Vampire takes over, and the room dims further after 9 PM.
+As Wizard, tap once to extend a focus session by five minutes."
 Open the sound panel and tap the rain sound for a second.
 
 ## 1:30 - 2:00 Streaks and stats

@@ -26,6 +26,18 @@ Target: app done by Dec 2, submission filed Dec 3.
   (Cloudflare Pages project focus-companion, auto-deploy on; verified
   loading: Witch ghost, 60:00 timer, presets, stats, wardrobe)
 - [x] README carries the live link
+- [x] Nov 29 redesign deployed Nov 30: cozy cabin room, English only
+  (Chinese toggle removed), wardrobe modal with live ghost previews,
+  ambient sounds; 14 of 14 tests pass, build passes
+- [x] Costume tier 2 built by a real Kiro agent session Nov 30
+  (Kiro CLI, sherryrukawa9): Santa at 15, Snowman at 25, Reindeer at
+  40, Wizard 5 minute extension, Vampire dim after 9 PM; 22 of 22
+  tests pass, build passes; deployed Nov 30 (commits 8c13693 and
+  45e66b7, cabin.jpg in repo at the new HEAD, Cloudflare auto-deploy
+  triggered, live link checked Nov 30)
+- [x] Devpost draft updated Nov 30 to match the deployed app:
+  English only, 9 costumes with tier 2 costs and functions, Kiro
+  section records the Nov 30 tier 2 session
 
 ## Still needs Sherry
 
@@ -40,12 +52,10 @@ Target: app done by Dec 2, submission filed Dec 3.
   Contest. Needs: public GitHub repo link, working app link, description,
   demo video link, and the Kiro usage write-up (from `KIRO_USAGE.md`).
   Paste-ready copy is in `DEVPOST_SUBMISSION_DRAFT.md`.
-- [ ] **Optional score lift (judges rated 29/50 on Nov 26)**: a second
-  costume tier at 15, 25, and 40 treats, wardrobe previews, and costumes
-  with functions. The spec is ready in `.kiro/specs/costume-tier-2/` for
-  a real Kiro agent session to implement; it spends her free Kiro credits,
-  so it runs only on her go-ahead. See `KIRO_USAGE.md` for the honest
-  record of what Kiro has done so far.
+- [x] **Score lift (judges rated 29/50 on Nov 26)**: second costume
+  tier at 15, 25, and 40 treats, wardrobe previews, and costumes with
+  functions. Done Nov 30 by the Kiro agent session; see `KIRO_USAGE.md`
+  for the honest record of what Kiro has done so far.
 
 ## Do not do
 

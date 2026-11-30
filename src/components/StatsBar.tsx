@@ -1,7 +1,6 @@
 // Bottom progress bar: the day at a glance, as small floating chips.
 // The streak calendar opens as a small popover from the streak chip.
 
-import { useState } from 'react';
 import StreakCalendar from './StreakCalendar';
 import type { DayRecord } from '../lib/store';
 import { t } from '../lib/i18n';
@@ -13,10 +12,11 @@ interface Props {
   streak: number;
   treats: number;
   days: Record<string, DayRecord>;
+  calendarOpen: boolean;
+  onToggleCalendar: (open: boolean) => void;
 }
 
-export default function StatsBar({ sessionsToday, focusToday, totalFocus, streak, treats, days }: Props) {
-  const [showCalendar, setShowCalendar] = useState(false);
+export default function StatsBar({ sessionsToday, focusToday, totalFocus, streak, treats, days, calendarOpen, onToggleCalendar }: Props) {
   return (
     <div className="stats-bar">
       <div className="stat-chip">
@@ -34,13 +34,13 @@ export default function StatsBar({ sessionsToday, focusToday, totalFocus, streak
       <div className="stat-chip streak-chip">
         <button
           className="streak-btn"
-          aria-expanded={showCalendar}
-          onClick={() => setShowCalendar((v) => !v)}
+          aria-expanded={calendarOpen}
+          onClick={() => onToggleCalendar(!calendarOpen)}
         >
           <span className="stat-num">{streak} 🔥</span>
           <span className="stat-label">{t('streak')}</span>
         </button>
-        {showCalendar && (
+        {calendarOpen && (
           <div className="popover calendar-popover" role="dialog" aria-label={t('lastDays')}>
             <StreakCalendar days={days} label={t('lastDays')} sessionWord={t('sessions')} />
           </div>
