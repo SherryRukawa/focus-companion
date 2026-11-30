@@ -778,6 +778,58 @@ html.reduced-motion .treat-jar-fill { transition: none; }
 
 .setting-row small { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
 
+/* ------------------------------------------------------------------ */
+/* Import / Export section inside the Settings popover.               */
+/* ------------------------------------------------------------------ */
+
+.setting-section-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin: 18px 0 8px;
+  font-family: var(--sans);
+  font-weight: 600;
+}
+
+.import-export-section { margin-bottom: 6px; }
+
+.ie-row { margin-bottom: 2px; }
+.ie-row .btn { width: 100%; margin-bottom: 2px; }
+
+.ie-error {
+  color: #f3b0a0;
+  font-size: 0.88rem;
+  background: rgba(90, 20, 15, 0.4);
+  border: 1px solid rgba(220, 90, 90, 0.5);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 8px 0 4px;
+}
+
+.ie-confirm {
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0 4px;
+  background: rgba(26, 16, 8, 0.6);
+}
+
+.ie-confirm-text {
+  font-size: 0.9rem;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.ie-confirm-text small { color: var(--muted); }
+
+.ie-confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ie-confirm-actions .btn { flex: 1; }
+
 footer { margin-top: 20px; text-align: center; color: var(--muted); font-size: 0.9rem; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
 
 /* ------------------------------------------------------------------ */

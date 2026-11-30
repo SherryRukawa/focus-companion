@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import CabinBackground from './components/CabinBackground';
 import Ghost from './components/Ghost';
+import ImportExport from './components/ImportExport';
 import SoundPanel from './components/SoundPanel';
 import StatsBar from './components/StatsBar';
 import Wardrobe from './components/Wardrobe';
@@ -385,6 +386,14 @@ export default function App() {
                       <small>{t('reduceMotionHint')}</small>
                     </span>
                   </label>
+                  <ImportExport
+                    saved={saved}
+                    onImport={(next) => {
+                      setSaved(next);
+                      setSettingsOpen(false);
+                    }}
+                    onFlash={flashNotice}
+                  />
                   <button className="btn danger" onClick={clearData}>
                     {t('clearData')}
                   </button>

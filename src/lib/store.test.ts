@@ -25,8 +25,19 @@ globalThis.localStorage = {
   },
 } as Storage;
 
-const { COSTUMES, PRESETS, currentStreak, isLateNight, loadState, saveState, todayKey, nextLockedCostume } =
-  await import('./store.ts');
+const {
+  COSTUMES,
+  PRESETS,
+  currentStreak,
+  isLateNight,
+  loadState,
+  saveState,
+  todayKey,
+  nextLockedCostume,
+  exportProgress,
+  importProgress,
+  sanitizeProgress,
+} = await import('./store.ts');
 
 function atHour(hour: number, minute = 0): Date {
   const d = new Date();
@@ -365,4 +376,202 @@ test('nextLockedCostume: mid-progress fraction is correct (9 of 15 for Santa)', 
   assert.equal(next!.cost, 15);
   const fraction = Math.min(1, 9 / next!.cost);
   assert.ok(Math.abs(fraction - 0.6) < 0.001);
+});
+
+// ---------------------------------------------------------------------------
+// Export and import of progress
+// ---------------------------------------------------------------------------
+
+function sampleState() {
+  return {
+    treats: 12,
+    unlocked: ['witch', 'pumpkin', 'vampire', 'pirate', 'chef'],
+    selectedCostume: 'chef',
+    days: {
+      [daysAgo(0)]: { sessions: 2, focusMinutes: 120 },
+      [daysAgo(1)]: { sessions: 1, focusMinutes: 60 },
+    },
+    totalSessions: 9,
+    totalFocusMinutes: 480,
+    muted: true,
+    ambient: 'rain' as const,
+  };
+}
+
+test('exportProgress writes the app marker, version, timestamp, and full progress', () => {
+  const json = exportProgress(sampleState());
+  const parsed = JSON.parse(json) as {
+    app: string;
+    version: number;
+    exportedAt: string;
+    progress: ReturnType<typeof sampleState>;
+  };
+  assert.equal(parsed.app, 'focus-familiar');
+  assert.equal(parsed.version, 1);
+  assert.ok(!Number.isNaN(Date.parse(parsed.exportedAt)));
+  assert.deepEqual(parsed.progress, sampleState());
+});
+
+test('export then import roundtrips the full state', () => {
+  const state = sampleState();
+  const result = importProgress(exportProgress(state));
+  assert.ok(result.ok);
+  if (result.ok) {
+    assert.equal(result.state.treats, 12);
+    assert.deepEqual(result.state.unlocked, state.unlocked);
+    assert.equal(result.state.selectedCostume, 'chef');
+    assert.equal(result.state.days[daysAgo(0)].sessions, 2);
+    assert.equal(result.state.days[daysAgo(1)].focusMinutes, 60);
+    assert.equal(result.state.totalSessions, 9);
+    assert.equal(result.state.totalFocusMinutes, 480);
+    assert.equal(result.state.muted, true);
+    assert.equal(result.state.ambient, 'rain');
+  }
+});
+
+test('importProgress accepts a valid file and fills a complete SavedState', () => {
+  const file = JSON.stringify({
+    app: 'focus-familiar',
+    version: 1,
+    exportedAt: '2026-10-31T12:00:00.000Z',
+    progress: { treats: 3, unlocked: ['witch', 'pumpkin', 'vampire', 'santa'] },
+  });
+  const result = importProgress(file);
+  assert.ok(result.ok);
+  if (result.ok) {
+    assert.equal(result.state.treats, 3);
+    assert.ok(result.state.unlocked.includes('santa'));
+    // Fields the file did not include come back as defaults.
+    assert.deepEqual(result.state.days, {});
+    assert.equal(result.state.totalSessions, 0);
+    assert.equal(result.state.muted, false);
+    assert.equal(result.state.ambient, 'off');
+    assert.equal(result.state.selectedCostume, null);
+  }
+});
+
+test('importProgress rejects malformed JSON', () => {
+  const result = importProgress('{not json at all');
+  assert.equal(result.ok, false);
+  if (!result.ok) assert.equal(result.reason, 'not-json');
+});
+
+test('importProgress rejects a JSON array or a bare string', () => {
+  const asArray = importProgress('[1, 2, 3]');
+  assert.equal(asArray.ok, false);
+  if (!asArray.ok) assert.equal(asArray.reason, 'not-object');
+  const asString = importProgress('"focus-familiar"');
+  assert.equal(asString.ok, false);
+  if (!asString.ok) assert.equal(asString.reason, 'not-object');
+});
+
+test('importProgress rejects a wrong schema: missing app marker', () => {
+  const result = importProgress(JSON.stringify({
+    version: 1,
+    exportedAt: '2026-10-31T12:00:00.000Z',
+    progress: { treats: 3 },
+  }));
+  assert.equal(result.ok, false);
+  if (!result.ok) assert.equal(result.reason, 'wrong-schema');
+});
+
+test('importProgress rejects a wrong schema: unknown version', () => {
+  const result = importProgress(JSON.stringify({
+    app: 'focus-familiar',
+    version: 99,
+    exportedAt: '2026-10-31T12:00:00.000Z',
+    progress: { treats: 3 },
+  }));
+  assert.equal(result.ok, false);
+  if (!result.ok) assert.equal(result.reason, 'wrong-schema');
+});
+
+test('importProgress rejects a wrong schema: missing progress object', () => {
+  const result = importProgress(JSON.stringify({
+    app: 'focus-familiar',
+    version: 1,
+    exportedAt: '2026-10-31T12:00:00.000Z',
+  }));
+  assert.equal(result.ok, false);
+  if (!result.ok) assert.equal(result.reason, 'wrong-schema');
+});
+
+test('importProgress rejects an unrelated JSON file', () => {
+  const result = importProgress(JSON.stringify({ hello: 'world' }));
+  assert.equal(result.ok, false);
+  if (!result.ok) assert.equal(result.reason, 'wrong-schema');
+});
+
+test('importProgress accepts an old export with missing fields and fills defaults', () => {
+  // An export from before muted and ambient existed.
+  const old = JSON.stringify({
+    app: 'focus-familiar',
+    version: 1,
+    exportedAt: '2026-10-01T09:00:00.000Z',
+    progress: {
+      treats: 4,
+      unlocked: ['witch', 'pumpkin', 'vampire', 'wizard'],
+      selectedCostume: 'wizard',
+      days: { [daysAgo(2)]: { sessions: 1, focusMinutes: 25 } },
+      totalSessions: 1,
+      totalFocusMinutes: 25,
+    },
+  });
+  const result = importProgress(old);
+  assert.ok(result.ok);
+  if (result.ok) {
+    assert.equal(result.state.treats, 4);
+    assert.ok(result.state.unlocked.includes('wizard'));
+    assert.equal(result.state.selectedCostume, 'wizard');
+    assert.equal(result.state.muted, false);
+    assert.equal(result.state.ambient, 'off');
+    assert.equal(result.state.days[daysAgo(2)].sessions, 1);
+  }
+});
+
+test('sanitizeProgress drops unknown costume ids and keeps the free three', () => {
+  const cleaned = sanitizeProgress({
+    treats: 1,
+    unlocked: ['witch', 'hologram', 'pumpkin'],
+    selectedCostume: 'hologram',
+  });
+  assert.deepEqual(cleaned.unlocked, ['witch', 'pumpkin', 'vampire']);
+  assert.equal(cleaned.selectedCostume, null);
+});
+
+test('sanitizeProgress drops malformed day records and clamps counts', () => {
+  const cleaned = sanitizeProgress({
+    treats: -5,
+    days: {
+      'not-a-date': { sessions: 1, focusMinutes: 10 },
+      [daysAgo(3)]: { sessions: -2, focusMinutes: 999999999 },
+      [daysAgo(4)]: { sessions: 3, focusMinutes: 60 },
+    },
+    totalSessions: 'seven',
+  });
+  assert.equal(cleaned.treats, 0);
+  assert.equal('not-a-date' in cleaned.days, false);
+  assert.equal(cleaned.days[daysAgo(3)].sessions, 0);
+  assert.equal(cleaned.days[daysAgo(3)].focusMinutes, 100000);
+  assert.equal(cleaned.days[daysAgo(4)].sessions, 3);
+  assert.equal(cleaned.totalSessions, 0);
+});
+
+test('sanitizeProgress rejects an invalid ambient value', () => {
+  const cleaned = sanitizeProgress({ ambient: 'ocean' });
+  assert.equal(cleaned.ambient, 'off');
+});
+
+test('imported state survives a save and reload cycle', () => {
+  const result = importProgress(exportProgress(sampleState()));
+  assert.ok(result.ok);
+  if (result.ok) {
+    backing.clear();
+    saveState(result.state);
+    const reloaded = loadState();
+    assert.equal(reloaded.treats, 12);
+    assert.equal(reloaded.selectedCostume, 'chef');
+    assert.ok(reloaded.unlocked.includes('pirate'));
+    assert.equal(reloaded.ambient, 'rain');
+  }
 });

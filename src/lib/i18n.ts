@@ -58,6 +58,19 @@ const STRINGS = {
   wizardExtend: 'Extend 5 minutes',
   wizardExtended: 'Session extended by 5 minutes.',
   treatProgress: 'treats to',
+  exportProgress: 'Export progress',
+  exportHint: 'Downloads your treats, costumes, and stats as a JSON file.',
+  importProgress: 'Import progress',
+  importHint: 'Load a progress file exported from this app.',
+  importReplace: 'Import this file? This will replace your current progress.',
+  importCancel: 'Cancel',
+  importConfirm: 'Yes, replace',
+  importErrorNotJson: 'The file is not valid JSON. Check that you chose the right file.',
+  importErrorNotObject: 'The file format is not recognised. Check that you chose the right file.',
+  importErrorWrongSchema: 'This file is not a Focus Familiar progress file, or it is from an incompatible version.',
+  importSuccess: 'Progress imported.',
+  progressData: 'Progress data',
+  importPick: 'Choose a JSON file',
 } as const;
 
 export type StringKey = keyof typeof STRINGS;

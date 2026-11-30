@@ -105,6 +105,123 @@ export function isLateNight(d = new Date()): boolean {
   return h >= 21 || h < 5;
 }
 
+// ---------------------------------------------------------------------------
+// Export and import of progress as a JSON file. Nothing leaves the browser
+// except the file the user downloads.
+// ---------------------------------------------------------------------------
+
+export const EXPORT_APP = 'focus-familiar';
+export const EXPORT_VERSION = 1;
+
+/** Shape of the file written by Export and read by Import. */
+export interface ExportedFile {
+  app: string;
+  version: number;
+  exportedAt: string;
+  progress: Partial<SavedState>;
+}
+
+export type ImportResult =
+  | { ok: true; state: SavedState }
+  | { ok: false; reason: 'not-json' | 'not-object' | 'wrong-schema' };
+
+const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const AMBIENT_KINDS: AmbientKind[] = ['off', 'rain', 'fireplace', 'forest'];
+const DEFAULT_UNLOCKED = ['witch', 'pumpkin', 'vampire'];
+
+function clampCount(v: unknown, max: number): number {
+  const n = typeof v === 'number' && Number.isFinite(v) ? Math.floor(v) : 0;
+  return Math.min(Math.max(n, 0), max);
+}
+
+/**
+ * Fills a full SavedState from a partial or older progress object:
+ * missing fields become defaults, unknown costume ids and malformed
+ * day records are dropped, counts are clamped to sane ranges.
+ */
+export function sanitizeProgress(raw: unknown): SavedState {
+  const src = (typeof raw === 'object' && raw !== null ? raw : {}) as
+    Partial<SavedState> & Record<string, unknown>;
+
+  const days: Record<string, DayRecord> = {};
+  if (src.days && typeof src.days === 'object') {
+    for (const [key, value] of Object.entries(src.days as Record<string, unknown>)) {
+      if (!DATE_KEY_RE.test(key) || typeof value !== 'object' || value === null) continue;
+      const d = value as { sessions?: unknown; focusMinutes?: unknown };
+      days[key] = {
+        sessions: clampCount(d.sessions, 1000),
+        focusMinutes: clampCount(d.focusMinutes, 100000),
+      };
+    }
+  }
+
+  const known = new Set(COSTUMES.map((c) => c.id));
+  const listed = Array.isArray(src.unlocked)
+    ? src.unlocked.filter((id): id is string => typeof id === 'string' && known.has(id))
+    : [];
+  // The three free costumes are always unlocked, even if an old export
+  // predates one of them.
+  const unlocked = [...new Set([...DEFAULT_UNLOCKED, ...listed])];
+
+  const selected = typeof src.selectedCostume === 'string' && known.has(src.selectedCostume)
+    ? src.selectedCostume
+    : null;
+
+  const ambient = AMBIENT_KINDS.includes(src.ambient as AmbientKind)
+    ? (src.ambient as AmbientKind)
+    : 'off';
+
+  return {
+    treats: clampCount(src.treats, 1_000_000),
+    unlocked,
+    selectedCostume: selected,
+    days,
+    totalSessions: clampCount(src.totalSessions, 100000),
+    totalFocusMinutes: clampCount(src.totalFocusMinutes, 10_000_000),
+    muted: src.muted === true,
+    ambient,
+  };
+}
+
+/** Serializes the current progress into the export file format. */
+export function exportProgress(state: SavedState): string {
+  const file: ExportedFile = {
+    app: EXPORT_APP,
+    version: EXPORT_VERSION,
+    exportedAt: new Date().toISOString(),
+    progress: state,
+  };
+  return JSON.stringify(file, null, 2);
+}
+
+/**
+ * Parses and validates the contents of an import candidate.
+ * Malformed JSON, non-objects, and files without the focus-familiar
+ * marker (or with an unknown version) are rejected. A valid file with
+ * old or missing fields still imports: sanitizeProgress fills defaults.
+ */
+export function importProgress(text: string): ImportResult {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return { ok: false, reason: 'not-json' };
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    return { ok: false, reason: 'not-object' };
+  }
+  const f = parsed as Record<string, unknown>;
+  const looksLikeUs = f.app === EXPORT_APP
+    && f.version === EXPORT_VERSION
+    && typeof f.progress === 'object'
+    && f.progress !== null
+    && !Array.isArray(f.progress);
+  if (!looksLikeUs) {
+    return { ok: false, reason: 'wrong-schema' };
+  }
+  return { ok: true, state: sanitizeProgress(f.progress) };
+}
+
 /** Consecutive days with at least one focus session, ending today (or yesterday). */
 export function currentStreak(days: Record<string, DayRecord>): number {
   let streak = 0;
