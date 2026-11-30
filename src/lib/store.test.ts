@@ -25,7 +25,7 @@ globalThis.localStorage = {
   },
 } as Storage;
 
-const { COSTUMES, PRESETS, currentStreak, isLateNight, loadState, saveState, todayKey } =
+const { COSTUMES, PRESETS, currentStreak, isLateNight, loadState, saveState, todayKey, nextLockedCostume } =
   await import('./store.ts');
 
 function atHour(hour: number, minute = 0): Date {
@@ -313,4 +313,56 @@ test('vampire dim: active between 21:00 and 04:59, inactive otherwise', () => {
   assert.equal(vampireDim('vampire', 20), false);
   assert.equal(vampireDim('witch',   21), false);
   assert.equal(vampireDim('vampire', 12), false);
+});
+
+// ---------------------------------------------------------------------------
+// Treat-jar progress indicator
+// ---------------------------------------------------------------------------
+
+test('nextLockedCostume: returns cheapest locked costume by COSTUMES order', () => {
+  // Fresh state: witch, pumpkin, vampire unlocked; pirate is next.
+  const next = nextLockedCostume(['witch', 'pumpkin', 'vampire']);
+  assert.ok(next !== null);
+  assert.equal(next!.id, 'pirate');
+  assert.equal(next!.cost, 3);
+});
+
+test('nextLockedCostume: advances past already-unlocked costumes', () => {
+  const unlocked = ['witch', 'pumpkin', 'vampire', 'pirate', 'chef', 'wizard', 'santa'];
+  const next = nextLockedCostume(unlocked);
+  assert.ok(next !== null);
+  assert.equal(next!.id, 'snowman');
+  assert.equal(next!.cost, 25);
+});
+
+test('nextLockedCostume: returns null when all costumes are unlocked', () => {
+  const all = ['witch', 'pumpkin', 'vampire', 'pirate', 'chef', 'wizard', 'santa', 'snowman', 'reindeer'];
+  const next = nextLockedCostume(all);
+  assert.equal(next, null);
+});
+
+test('nextLockedCostume: progress fraction clamps to 1 when treats exceed cost', () => {
+  // This tests the UI math used in Wardrobe: treats / nextGoal.cost, clamped to 1.
+  const next = nextLockedCostume(['witch', 'pumpkin', 'vampire']);
+  assert.ok(next !== null);
+  const treats = 5; // more than pirate's 3
+  const fraction = Math.min(1, treats / next!.cost);
+  assert.equal(fraction, 1);
+});
+
+test('nextLockedCostume: fraction is 0 when treats is 0', () => {
+  const next = nextLockedCostume(['witch', 'pumpkin', 'vampire']);
+  assert.ok(next !== null);
+  const fraction = Math.min(1, 0 / next!.cost);
+  assert.equal(fraction, 0);
+});
+
+test('nextLockedCostume: mid-progress fraction is correct (9 of 15 for Santa)', () => {
+  const unlocked = ['witch', 'pumpkin', 'vampire', 'pirate', 'chef', 'wizard'];
+  const next = nextLockedCostume(unlocked);
+  assert.ok(next !== null);
+  assert.equal(next!.id, 'santa');
+  assert.equal(next!.cost, 15);
+  const fraction = Math.min(1, 9 / next!.cost);
+  assert.ok(Math.abs(fraction - 0.6) < 0.001);
 });

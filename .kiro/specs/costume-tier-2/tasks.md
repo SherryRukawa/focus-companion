@@ -5,7 +5,7 @@ and the store tests after each task that touches code. Log the session
 in `KIRO_USAGE.md` when done: date, credits used, what changed, and the
 test count.
 
-- [ ] 1. Add tier 2 costumes to the store
+- [x] 1. Add tier 2 costumes to the store
   - Add Santa (15), Snowman (25), Reindeer (40) to `COSTUMES` in
     `src/lib/store.ts`, English names only (`{ id, name, cost,
     defaultFor: null }`); no Chinese names anywhere.
@@ -13,7 +13,7 @@ test count.
     unlock; do not add a second unlock path.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5_
 
-- [ ] 2. Draw the three new costume layers
+- [x] 2. Draw the three new costume layers
   - Add Santa, Snowman, and Reindeer layers to `Ghost.tsx`, following the
     existing per-costume blocks and palette.
   - Verify each one reads clearly at the small wardrobe preview size.
@@ -26,26 +26,26 @@ test count.
     re-do this; just confirm the three new costumes appear the same way.
   - _Requirements: 2.1, 2.2, 2.3_
 
-- [ ] 4. Wizard 5-minute extension
+- [x] 4. Wizard 5-minute extension
   - Add the per-session extension flag, the extend control (focus
     sessions only, Wizard worn, once per session), and the aria-live
     announcement. Add English-only strings to `i18n.ts`.
   - _Requirements: 3.1, 3.2, 3.3_
 
-- [ ] 5. Vampire dim after 9 PM
+- [x] 5. Vampire dim after 9 PM
   - Add the `vampire-dim` root class when Vampire is worn between 21:00
     and 05:00, with the CSS in `index.css`; remove it outside the window
     or when the costume changes.
   - _Requirements: 3.4, 3.5_
 
-- [ ] 6. Tests
+- [x] 6. Tests
   - Extend `src/lib/store.test.ts`: tier 2 unlock costs, locked costume
     cannot be selected, unlock deducts treats, old save loads with new
     costumes locked. Cover the Wizard once-per-session rule and the
     Vampire dim window.
   - _Requirements: 4.2_
 
-- [ ] 7. Verify and record
+- [x] 7. Verify and record
   - Run `npm run build` (must pass) and the full test suite (all pass,
     including the new tests).
   - Check user-facing strings for em dashes; English only, no Chinese

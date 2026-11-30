@@ -42,15 +42,27 @@ Hovering a cell shows the date and session count.
   totalSessions: number,
   totalFocusMinutes: number,
   muted: boolean,
-  lang: "en" | "zh"
+  ambient: "off" | "rain" | "fireplace" | "forest"
 }
 ```
+The `lang` field was removed when the Chinese toggle was dropped. Old saves
+that contain `lang` have that field stripped on load.
 
 ## Styling
-Dark plum background with radial purple and orange glows. Panels are
-deep purple with soft borders. Orange is the action color, lavender is
-the secondary accent. Green marks completed states. Layout is two
-columns on desktop, one column under 820px.
+A full-screen cozy twilight cabin illustration is the background. The cabin
+interior, bookshelves, candle, and lantern are drawn in CSS layers. Animated
+atmosphere sits on top: twinkling stars, drifting clouds, a flickering candle
+glow, a lantern glow, and floating fireflies. All animation uses CSS keyframes
+with a `prefers-reduced-motion` fallback that stops motion.
+
+Foreground panels float over the cabin with a semi-transparent warm dark
+background (`rgba(30, 19, 11, 0.95)`) and gold borders (`--gold`). Text is
+warm cream (`--cream`). Orange is the action color. The wardrobe opens as a
+modal overlay. The timer, presets, and custom inputs share one panel at center.
+Stats live in a bottom bar that expands to a 28-day streak calendar.
+
+Layout is single-column on mobile; on desktop the cabin fills the viewport and
+the content sits in a constrained room column at center.
 
 ## Sound
 A three-note WebAudio sine chime (523, 659, 784 Hz) on phase end.

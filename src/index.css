@@ -659,8 +659,50 @@ body {
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--cream);
-  margin: 4px 0 14px;
+  margin: 4px 0 10px;
 }
+
+/* Treat-jar progress: next locked costume goal */
+.treat-jar-row {
+  margin-bottom: 14px;
+}
+
+.treat-jar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+  gap: 8px;
+}
+
+.treat-jar-count {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.treat-jar-name {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-family: var(--sans);
+}
+
+.treat-jar-track {
+  height: 7px;
+  background: rgba(201, 163, 92, 0.15);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.treat-jar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+html.reduced-motion .treat-jar-fill { transition: none; }
 
 .muted-text { color: var(--muted); font-size: 0.95rem; font-family: var(--sans); }
 

@@ -57,6 +57,7 @@ const STRINGS = {
   treatEarned: '+1 treat',
   wizardExtend: 'Extend 5 minutes',
   wizardExtended: 'Session extended by 5 minutes.',
+  treatProgress: 'treats to',
 } as const;
 
 export type StringKey = keyof typeof STRINGS;

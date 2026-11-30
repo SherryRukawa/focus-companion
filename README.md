@@ -15,6 +15,7 @@ Try it live: https://focus-companion-eo2.pages.dev/
 - **Pumpkin**: default for breaks.
 - **Vampire**: default for focus sessions late at night (9 PM to 5 AM).
 - **Pirate** (3 treats), **Chef** (5 treats), **Wizard** (8 treats): unlockable.
+- **Santa** (15 treats), **Snowman** (25 treats), **Reindeer** (40 treats): unlockable.
 
 ## Features
 

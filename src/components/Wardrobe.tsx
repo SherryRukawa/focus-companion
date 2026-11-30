@@ -3,7 +3,7 @@
 // text label. Locked costumes are dimmed and show their treat price.
 
 import Ghost from './Ghost';
-import { COSTUMES, type SavedState } from '../lib/store';
+import { COSTUMES, nextLockedCostume, type SavedState } from '../lib/store';
 import { t } from '../lib/i18n';
 
 interface Props {
@@ -14,6 +14,10 @@ interface Props {
 }
 
 export default function Wardrobe({ saved, onClose, onWear, onUnlock }: Props) {
+  const nextGoal = nextLockedCostume(saved.unlocked);
+  const goalProgress = nextGoal
+    ? Math.min(1, saved.treats / nextGoal.cost)
+    : 0;
   return (
     <div className="modal-backdrop" role="presentation" onClick={onClose}>
       <section
@@ -37,6 +41,18 @@ export default function Wardrobe({ saved, onClose, onWear, onUnlock }: Props) {
           <span aria-hidden="true">🍬</span> {saved.treats}{' '}
           <span className="muted-text">{t('treats')}</span>
         </p>
+
+        {nextGoal && (
+          <div className="treat-jar-row" aria-label={`${saved.treats} of ${nextGoal.cost} ${t('treatProgress')} ${nextGoal.name}`}>
+            <div className="treat-jar-label">
+              <span className="treat-jar-count">{saved.treats} / {nextGoal.cost}</span>
+              <span className="treat-jar-name">{t('treatProgress')} {nextGoal.name}</span>
+            </div>
+            <div className="treat-jar-track" role="presentation">
+              <div className="treat-jar-fill" style={{ width: `${Math.round(goalProgress * 100)}%` }} />
+            </div>
+          </div>
+        )}
 
         <button
           className={`costume-card auto-card ${saved.selectedCostume === null ? 'active' : ''}`}

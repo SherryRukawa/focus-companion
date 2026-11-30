@@ -45,6 +45,13 @@ v3 session format stores no metering total the way the review pass did);
 the Kiro dashboard Usage section is authoritative. For scale, the Nov 26
 review pass used about 1.26 credits.
 
+**Credit discrepancy note:** The Kiro dashboard on Nov 30 reads 0 credits
+used out of 50, while the CLI session files recorded about 1.26 credits for
+the Nov 26 review pass. The two sources disagree. The dashboard is the
+billing view and is treated as authoritative; the session-file total is a
+local estimate from metering entries in the JSON and may not map one-to-one
+to billed credits.
+
 ## What Kiro did
 
 ### 1. Spec-driven development

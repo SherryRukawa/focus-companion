@@ -47,8 +47,8 @@ with a ghost companion whose costume shows the session mode at a glance.
   with at least one completed focus session.
 - THE SYSTEM SHALL persist all stats in localStorage so a reload keeps them.
 
-### 6. Language and sound
-- THE SYSTEM SHALL offer an English / Chinese toggle for the interface.
+### 6. Sound
+- THE SYSTEM SHALL display all interface text in English only. The language toggle was removed at Sherry's request.
 - THE SYSTEM SHALL offer a sound on/off toggle for the end chime.
 
 ### 7. Constraints

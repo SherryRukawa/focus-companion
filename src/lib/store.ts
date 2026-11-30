@@ -118,3 +118,14 @@ export function currentStreak(days: Record<string, DayRecord>): number {
   }
   return streak;
 }
+
+/**
+ * Returns the next costume the user can work toward: the cheapest locked
+ * costume with a cost > 0. Returns null when all costumes are unlocked.
+ */
+export function nextLockedCostume(unlocked: string[]): Costume | null {
+  for (const c of COSTUMES) {
+    if (c.cost > 0 && !unlocked.includes(c.id)) return c;
+  }
+  return null;
+}
