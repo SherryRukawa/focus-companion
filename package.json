@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node --test src/lib/store.test.ts",
+    "test": "node --test src/lib/store.test.ts src/lib/expressions.test.ts src/lib/manifest.test.ts src/lib/pwa.test.ts src/lib/shareCard.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

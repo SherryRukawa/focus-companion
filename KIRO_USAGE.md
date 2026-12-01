@@ -76,6 +76,56 @@ read 0 credits used out of 50, resetting Nov 30, which conflicts
 with the CLI's own Nov 26 metering (about 1.26 credits for the
 review pass); see the credit discrepancy note above.
 
+## Expressive ghost, Nov 30, 2026 (Kiro CLI session)
+
+After the judge re-review scored the entry 40/50, Sherry asked for
+more UX work on what the ghost should look like. One Kiro agent
+session ran Nov 30 via `kiro-cli chat` (commit to follow): the
+ghost's face now changes with the timer phase (determined eyes while
+focusing, sleepy closed eyes with a floating Z on breaks, happy
+closed eyes with a blush when a treat is earned), a short celebration
+(jump plus sparkles) when a costume is unlocked, and costume
+personality (the Wizard's hat tips when the extension is used, the
+Vampire's eyes glow after 9 PM, Santa's hat bounces). Unlocking now
+auto-closes the wardrobe so the celebration is visible. SVG plus CSS
+animation only, no new assets or dependencies, and reduced motion
+keeps calm static expressions with no bounce or sparkles. New files
+`src/lib/expressions.ts` and `src/lib/expressions.test.ts` (7 tests).
+Result: 50 of 50 tests pass, build green. Credit cost not readable
+from the local session files; the Kiro dashboard is authoritative
+(0 used out of 50, resets Dec 31, as read Nov 30 evening).
+
+## PWA support, Nov 30, 2026 (Kiro CLI sessions)
+
+Sherry asked to lift Impact and Kiro further and picked both the PWA
+and a shareable focus card, PWA first. Two Kiro agent sessions ran
+Nov 30 via `kiro-cli chat`. The first built the pieces (manifest,
+service worker, PNG icons generated from the ghost artwork with
+Sharp, registration helper, icon generator script) but stopped on a
+model error before wiring them in; a focused follow-up session
+wired the registration into main.tsx, added the manifest link,
+theme-color, and apple-touch-icon to index.html, and added manifest
+and registration tests. Result: 57 of 57 tests pass, build green,
+and the built output contains the manifest, service worker, and
+icons. Credit cost not readable from the local session files; the
+Kiro dashboard is authoritative (0 used out of 50, resets Dec 31,
+as read Nov 30 evening).
+
+## Shareable focus card, Nov 30, 2026 (Kiro CLI session)
+
+The second half of the same pick. One Kiro agent session ran Nov 30
+via `kiro-cli chat`: a Share chip in the stats bar downloads a
+1200x675 PNG card (Canvas API only, no new dependencies) showing the
+ghost, streak, focus minutes today, lifetime minutes, treats, and
+progress to the next costume, drawn in the cabin palette with the
+ghost taken from the exact SVG path data so all nine costumes match
+the in-app companion. Fully client-side; the only thing leaving the
+browser is the downloaded PNG. New files `src/lib/shareCard.ts` and
+`src/lib/shareCard.test.ts` (8 tests). Result: 65 of 65 tests pass,
+build green. Credit cost not readable from the local session files;
+the Kiro dashboard is authoritative (0 used out of 50, resets
+Dec 31, as read Nov 30 evening).
+
 ## What Kiro did
 
 ### 1. Spec-driven development

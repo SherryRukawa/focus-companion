@@ -19,6 +19,8 @@ import {
   type SavedState,
 } from './lib/store';
 import { ghostLabel, t } from './lib/i18n';
+import { buildCardData, downloadShareCard, renderShareCard } from './lib/shareCard';
+import { ghostWrapClass, type GhostMood } from './lib/expressions';
 
 // One shared AudioContext, created lazily on the first chime and reused.
 // Creating a new context per chime leaks contexts (browsers cap them).
@@ -85,6 +87,10 @@ export default function App() {
   // button can open it, not just scroll to the stats bar.
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [celebrate, setCelebrate] = useState(false);
+  // Costume-unlock celebration: jump plus sparkles on the ghost.
+  const [unlockCelebrate, setUnlockCelebrate] = useState(false);
+  // Wizard hat tip: a short moment after the 5-minute extension.
+  const [wizardTip, setWizardTip] = useState(false);
   const [notice, setNotice] = useState('');
   // Wizard extension: once per focus session, resets when a new focus session starts.
   const [wizardExtendUsed, setWizardExtendUsed] = useState(false);
@@ -210,6 +216,18 @@ export default function App() {
     return () => window.clearTimeout(id);
   }, [celebrate]);
 
+  useEffect(() => {
+    if (!unlockCelebrate) return;
+    const id = window.setTimeout(() => setUnlockCelebrate(false), 3000);
+    return () => window.clearTimeout(id);
+  }, [unlockCelebrate]);
+
+  useEffect(() => {
+    if (!wizardTip) return;
+    const id = window.setTimeout(() => setWizardTip(false), 1200);
+    return () => window.clearTimeout(id);
+  }, [wizardTip]);
+
   function flashNotice(text: string) {
     setNotice(text);
     if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
@@ -268,6 +286,9 @@ export default function App() {
       if (prev.treats < cost || prev.unlocked.includes(costumeId)) return prev;
       const def = COSTUMES.find((c) => c.id === costumeId);
       flashNotice(`${t('costumeUnlocked')} ${def ? def.name : costumeId}`);
+      // Close the wardrobe so the ghost's unlock celebration is visible.
+      setWardrobeOpen(false);
+      setUnlockCelebrate(true);
       return {
         ...prev,
         treats: prev.treats - cost,
@@ -293,13 +314,27 @@ export default function App() {
     setSaved({ ...saved, ambient: kind });
   }
 
+  // Builds the shareable progress card and downloads it as a PNG.
+  // Canvas only, fully client-side: nothing leaves the browser except
+  // the file the user downloads.
+  async function shareProgressCard() {
+    try {
+      const data = buildCardData(saved, costume);
+      const canvas = renderShareCard(data);
+      const name = await downloadShareCard(canvas);
+      flashNotice(`${t('shareDone')} ${name}`);
+    } catch {
+      flashNotice(t('shareFailed'));
+    }
+  }
+
   const autoCostume = mode === 'break'
     ? 'pumpkin'
     : isLateNight()
       ? 'vampire'
       : 'witch';
   const costume = saved.selectedCostume ?? autoCostume;
-  const ghostMood = toastKey === 'focusDone' ? 'done' : mode === 'focus' ? 'focus' : 'break';
+  const ghostMood: GhostMood = toastKey === 'focusDone' ? 'done' : mode === 'focus' ? 'focus' : 'break';
   const costumeDef = COSTUMES.find((c) => c.id === costume);
   const costumeName = costumeDef ? costumeDef.name : costume;
   const today = saved.days[todayKey()] ?? { sessions: 0, focusMinutes: 0 };
@@ -410,8 +445,20 @@ export default function App() {
 
         <main className="layout">
           <section className="panel timer-panel" aria-label={mode === 'focus' ? t('focus') : t('break')}>
-            <div className={`ghost-wrap ghost-${ghostMood} ${celebrate ? 'celebrating' : ''} ${running ? 'running' : ''}`}>
-              <Ghost costume={costume} mood={ghostMood} ariaLabel={ghostLabel(costumeName)} />
+            <div className={ghostWrapClass({
+              mood: ghostMood,
+              treatEarned: celebrate,
+              costumeUnlocked: unlockCelebrate,
+              reduceMotion,
+            })}>
+              <Ghost
+                costume={costume}
+                mood={ghostMood}
+                ariaLabel={ghostLabel(costumeName)}
+                lateNightGlow={lateNightNow}
+                wizardTip={wizardTip}
+                sparkle={unlockCelebrate}
+              />
               {celebrate && <span className="treat-float" aria-hidden="true">{t('treatEarned')}</span>}
             </div>
             <div className="mode-row">
@@ -445,6 +492,7 @@ export default function App() {
                   onClick={() => {
                     setSecondsLeft((s) => s + 300);
                     setWizardExtendUsed(true);
+                    setWizardTip(true);
                     flashNotice(t('wizardExtended'));
                   }}
                 >
@@ -505,6 +553,7 @@ export default function App() {
             days={saved.days}
             calendarOpen={calendarOpen}
             onToggleCalendar={setCalendarOpen}
+            onShare={() => void shareProgressCard()}
           />
         </div>
 

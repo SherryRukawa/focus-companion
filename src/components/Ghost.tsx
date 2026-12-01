@@ -1,14 +1,40 @@
 // The ghost companion. One SVG body, costume layers drawn on top.
 // Costume ids: witch, pumpkin, vampire, pirate, chef, wizard, santa, snowman, reindeer.
+// The face follows the timer phase (see src/lib/expressions.ts).
+
+import {
+  blushForMood,
+  eyesForMood,
+  zForMood,
+  type GhostMood,
+} from '../lib/expressions';
 
 interface GhostProps {
   costume: string;
-  mood: 'focus' | 'break' | 'done';
+  mood: GhostMood;
   ariaLabel: string;
+  /** Late-night window (9 PM to 5 AM): the Vampire's eyes glow. */
+  lateNightGlow?: boolean;
+  /** True for a short moment after the 5-minute extension is used. */
+  wizardTip?: boolean;
+  /** True for a short moment after a costume is unlocked: sparkles. */
+  sparkle?: boolean;
 }
 
-export default function Ghost({ costume, mood, ariaLabel }: GhostProps) {
-  const eyes = mood === 'done' ? 'happy' : 'normal';
+export default function Ghost({
+  costume,
+  mood,
+  ariaLabel,
+  lateNightGlow = false,
+  wizardTip = false,
+  sparkle = false,
+}: GhostProps) {
+  const eyes = eyesForMood(mood);
+  const blush = blushForMood(mood);
+  const showZ = zForMood(mood);
+  const glow = costume === 'vampire' && lateNightGlow;
+  const eyeFill = glow ? '#e04040' : '#2b2140';
+
   return (
     <svg
       viewBox="0 0 220 260"
@@ -36,33 +62,61 @@ export default function Ghost({ costume, mood, ariaLabel }: GhostProps) {
         strokeWidth="3"
       />
 
-      {/* Cheeks */}
-      <circle cx="78" cy="128" r="10" fill="#ffb3c7" opacity="0.7" />
-      <circle cx="142" cy="128" r="10" fill="#ffb3c7" opacity="0.7" />
+      {/* Cheeks, deeper and wider when a treat is earned */}
+      <circle cx="76" cy="128" r={blush ? 12 : 10} fill="#ffb3c7" opacity={blush ? 0.95 : 0.7} />
+      <circle cx="144" cy="128" r={blush ? 12 : 10} fill="#ffb3c7" opacity={blush ? 0.95 : 0.7} />
 
-      {/* Eyes */}
-      {eyes === 'normal' ? (
-        <g className="ghost-eyes">
-          <ellipse cx="88" cy="112" rx="9" ry="13" fill="#2b2140" />
-          <ellipse cx="132" cy="112" rx="9" ry="13" fill="#2b2140" />
-          <circle cx="91" cy="107" r="3" fill="#ffffff" />
-          <circle cx="135" cy="107" r="3" fill="#ffffff" />
+      {/* Eyes: determined while focusing, sleepy closed during breaks, happy closed when done */}
+      {eyes === 'determined' && (
+        <g className={`ghost-eyes ${glow ? 'vampire-glow' : ''}`}>
+          <ellipse cx="88" cy="114" rx="8" ry="10" fill={eyeFill} />
+          <ellipse cx="132" cy="114" rx="8" ry="10" fill={eyeFill} />
+          <circle cx="91" cy="110" r="3" fill="#ffffff" />
+          <circle cx="135" cy="110" r="3" fill="#ffffff" />
+          {/* Focused brows, angled toward the center */}
+          <path d="M78 100 L98 106" stroke={eyeFill} strokeWidth="4" strokeLinecap="round" />
+          <path d="M142 100 L122 106" stroke={eyeFill} strokeWidth="4" strokeLinecap="round" />
         </g>
-      ) : (
-        <>
-          <path d="M79 112 Q88 100 97 112" stroke="#2b2140" strokeWidth="4" fill="none" strokeLinecap="round" />
-          <path d="M123 112 Q132 100 141 112" stroke="#2b2140" strokeWidth="4" fill="none" strokeLinecap="round" />
-        </>
+      )}
+      {eyes === 'sleepy' && (
+        <g className={`ghost-eyes ${glow ? 'vampire-glow' : ''}`}>
+          <path d="M79 110 Q88 120 97 110" stroke={eyeFill} strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M123 110 Q132 120 141 110" stroke={eyeFill} strokeWidth="4" fill="none" strokeLinecap="round" />
+        </g>
+      )}
+      {eyes === 'happy' && (
+        <g className={`ghost-eyes ${glow ? 'vampire-glow' : ''}`}>
+          <path d="M79 112 Q88 100 97 112" stroke={eyeFill} strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M123 112 Q132 100 141 112" stroke={eyeFill} strokeWidth="4" fill="none" strokeLinecap="round" />
+        </g>
+      )}
+
+      {/* Tiny floating Z during breaks */}
+      {showZ && (
+        <g className="ghost-z-group" aria-hidden="true">
+          <text x="172" y="52" className="ghost-z z1">z</text>
+          <text x="184" y="34" className="ghost-z z2">z</text>
+        </g>
       )}
 
       {/* Mouth */}
-      {mood === 'focus' && <ellipse cx="110" cy="138" rx="7" ry="9" fill="#2b2140" />}
-      {mood === 'break' && <path d="M98 136 Q110 148 122 136" stroke="#2b2140" strokeWidth="4" fill="none" strokeLinecap="round" />}
+      {mood === 'focus' && <ellipse cx="110" cy="138" rx="7" ry="9" fill={eyeFill} />}
+      {mood === 'break' && <path d="M98 140 Q110 148 122 140" stroke={eyeFill} strokeWidth="4" fill="none" strokeLinecap="round" />}
       {mood === 'done' && (
         <>
-          <path d="M96 134 Q110 150 124 134" stroke="#2b2140" strokeWidth="4" fill="none" strokeLinecap="round" />
-          <path d="M104 148 L110 158 L116 148" fill="#ffffff" stroke="#2b2140" strokeWidth="2" />
+          <path d="M96 134 Q110 150 124 134" stroke={eyeFill} strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M104 148 L110 158 L116 148" fill="#ffffff" stroke={eyeFill} strokeWidth="2" />
         </>
+      )}
+
+      {/* Unlock sparkles, drawn around the body */}
+      {sparkle && (
+        <g className="ghost-sparks" aria-hidden="true">
+          <path className="spark s1" d="M28 42 L32 54 L44 58 L32 62 L28 74 L24 62 L12 58 L24 54 Z" fill="#f2b95e" />
+          <path className="spark s2" d="M196 70 L199 79 L208 82 L199 85 L196 94 L193 85 L184 82 L193 79 Z" fill="#f5e9d3" />
+          <path className="spark s3" d="M36 160 L39 169 L48 172 L39 175 L36 184 L33 175 L24 172 L33 169 Z" fill="#c9b8ee" />
+          <path className="spark s4" d="M192 150 L196 161 L207 165 L196 169 L192 180 L188 169 L177 165 L188 161 Z" fill="#f2b95e" />
+        </g>
       )}
 
       {/* Witch hat */}
@@ -91,7 +145,7 @@ export default function Ghost({ costume, mood, ariaLabel }: GhostProps) {
         <g>
           <path d="M70 96 L48 76 L84 88 Z" fill="#dc2626" stroke="#7f1d1d" strokeWidth="2" />
           <path d="M150 96 L172 76 L136 88 Z" fill="#dc2626" stroke="#7f1d1d" strokeWidth="2" />
-          <path d="M104 146 L110 156 L116 146" fill="#ffffff" stroke="#2b2140" strokeWidth="1.5" />
+          <path d="M104 146 L110 156 L116 146" fill="#ffffff" stroke={eyeFill} strokeWidth="1.5" />
         </g>
       )}
 
@@ -116,9 +170,9 @@ export default function Ghost({ costume, mood, ariaLabel }: GhostProps) {
         </g>
       )}
 
-      {/* Wizard hat with stars */}
+      {/* Wizard hat with stars, tips when the 5-minute extension is used */}
       {costume === 'wizard' && (
-        <g>
+        <g className={`wizard-hat ${wizardTip ? 'tipped' : ''}`}>
           <path d="M110 2 L86 82 Q110 66 134 82 Z" fill="#4c1d95" stroke="#2e1065" strokeWidth="3" />
           <ellipse cx="110" cy="80" rx="52" ry="12" fill="#4c1d95" stroke="#2e1065" strokeWidth="3" />
           <path d="M108 30 L110 36 L116 36 L111 40 L113 46 L108 42 L103 46 L105 40 L100 36 L106 36 Z" fill="#fbbf24" />
@@ -127,9 +181,9 @@ export default function Ghost({ costume, mood, ariaLabel }: GhostProps) {
         </g>
       )}
 
-      {/* Santa hat with white trim and beard */}
+      {/* Santa hat with white trim and beard, bounces gently */}
       {costume === 'santa' && (
-        <g>
+        <g className="santa-hat bouncy">
           {/* Hat body */}
           <path d="M110 10 L84 76 Q110 60 136 76 Z" fill="#dc2626" stroke="#991b1b" strokeWidth="3" />
           {/* Hat brim */}

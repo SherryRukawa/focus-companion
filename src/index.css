@@ -342,6 +342,116 @@ body {
   75% { transform: translateY(-16px) rotate(4deg); }
 }
 
+/* Unlock celebration: a bigger jump for a new costume. */
+.ghost-wrap.unlock-celebrating .ghost { animation: unlock-jump 0.65s cubic-bezier(0.28, 0.84, 0.42, 1) 4; }
+
+@keyframes unlock-jump {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(3px) scale(1.06, 0.92); }
+  50% { transform: translateY(-24px) scale(0.96, 1.06); }
+  80% { transform: translateY(3px) scale(1.04, 0.94); }
+}
+
+/* Unlock sparkles around the body. */
+.ghost-sparks .spark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark-pop 1.15s ease-out infinite;
+}
+
+.ghost-sparks .s2 { animation-delay: 0.25s; }
+.ghost-sparks .s3 { animation-delay: 0.5s; }
+.ghost-sparks .s4 { animation-delay: 0.75s; }
+
+@keyframes spark-pop {
+  0% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.15) rotate(70deg); }
+}
+
+/* Tiny floating Z during breaks. */
+.ghost-z {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 20px;
+  fill: var(--muted);
+  opacity: 0.9;
+}
+
+.ghost-z.z2 { font-size: 14px; }
+
+.ghost-z-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: z-float 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes z-float {
+  0%, 100% { opacity: 0.35; transform: translateY(2px); }
+  50% { opacity: 1; transform: translateY(-6px); }
+}
+
+/* Wizard hat tips when the 5-minute extension is used. */
+.wizard-hat {
+  transform-box: fill-box;
+  transform-origin: 85% 95%;
+}
+
+.wizard-hat.tipped { animation: hat-tip 1.2s ease-in-out 1; }
+
+@keyframes hat-tip {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-18deg) translateY(5px); }
+  60% { transform: rotate(7deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+/* Santa hat bounces gently. */
+.santa-hat.bouncy {
+  transform-box: fill-box;
+  transform-origin: center 85%;
+  animation: santa-bob 2.6s ease-in-out infinite;
+}
+
+@keyframes santa-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(2deg); }
+}
+
+/* Vampire eyes glow after 9 PM. */
+.ghost-eyes.vampire-glow {
+  filter: drop-shadow(0 0 5px rgba(255, 80, 80, 0.9));
+  animation: glow-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(255, 80, 80, 0.55)); }
+  50% { filter: drop-shadow(0 0 7px rgba(255, 80, 80, 0.95)); }
+}
+
+/* Expressions stay calm under reduced motion: static faces, no
+   bounce, sparkles, Z float, hat tips, or glow pulse. */
+@media (prefers-reduced-motion: reduce) {
+  .ghost-z-group,
+  .ghost-sparks .spark,
+  .wizard-hat.tipped,
+  .santa-hat.bouncy,
+  .ghost-eyes.vampire-glow,
+  .ghost-wrap.unlock-celebrating .ghost { animation: none !important; }
+  .ghost-sparks { display: none; }
+}
+
+html.reduced-motion .ghost-z-group,
+html.reduced-motion .ghost-sparks .spark,
+html.reduced-motion .wizard-hat.tipped,
+html.reduced-motion .santa-hat.bouncy,
+html.reduced-motion .ghost-eyes.vampire-glow,
+html.reduced-motion .ghost-wrap.unlock-celebrating .ghost { animation: none !important; }
+
+html.reduced-motion .ghost-sparks { display: none; }
+
 .ghost-eyes {
   transform-box: fill-box;
   transform-origin: center;
@@ -555,6 +665,19 @@ body {
 .treats-chip .stat-num { color: var(--gold-bright); }
 
 .streak-chip { position: relative; }
+
+.share-chip { display: flex; }
+.share-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  width: 100%;
+}
+.share-btn .stat-num { color: var(--gold-bright); }
+.share-btn:hover .stat-label { color: var(--cream); }
 
 .streak-btn {
   background: none;

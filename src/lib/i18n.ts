@@ -71,6 +71,10 @@ const STRINGS = {
   importSuccess: 'Progress imported.',
   progressData: 'Progress data',
   importPick: 'Choose a JSON file',
+  share: 'Share',
+  shareHint: 'Downloads a PNG progress card to post or send.',
+  shareDone: 'Progress card downloaded.',
+  shareFailed: 'Could not create the card.',
 } as const;
 
 export type StringKey = keyof typeof STRINGS;

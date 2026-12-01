@@ -14,9 +14,10 @@ interface Props {
   days: Record<string, DayRecord>;
   calendarOpen: boolean;
   onToggleCalendar: (open: boolean) => void;
+  onShare: () => void;
 }
 
-export default function StatsBar({ sessionsToday, focusToday, totalFocus, streak, treats, days, calendarOpen, onToggleCalendar }: Props) {
+export default function StatsBar({ sessionsToday, focusToday, totalFocus, streak, treats, days, calendarOpen, onToggleCalendar, onShare }: Props) {
   return (
     <div className="stats-bar">
       <div className="stat-chip">
@@ -49,6 +50,16 @@ export default function StatsBar({ sessionsToday, focusToday, totalFocus, streak
       <div className="stat-chip treats-chip">
         <span className="stat-num">🍬 {treats}</span>
         <span className="stat-label">{t('treats')}</span>
+      </div>
+      <div className="stat-chip share-chip">
+        <button
+          className="share-btn"
+          title={t('shareHint')}
+          onClick={onShare}
+        >
+          <span className="stat-num">🖼️</span>
+          <span className="stat-label">{t('share')}</span>
+        </button>
       </div>
     </div>
   );
