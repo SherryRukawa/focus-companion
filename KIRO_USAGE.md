@@ -52,6 +52,30 @@ billing view and is treated as authoritative; the session-file total is a
 local estimate from metering entries in the JSON and may not map one-to-one
 to billed credits.
 
+## Judge improvements, Nov 30, 2026 (Kiro CLI sessions)
+
+After the judge re-review scored the entry 35/50 (was 29/50), with
+Presentation lowest at 6 because the demo video did not exist and
+nothing was submitted yet, two more Kiro agent sessions ran Nov 30,
+before the free credits reset, both via `kiro-cli chat`:
+
+1. Doc sync plus treat-jar progress indicator (commit 936822a):
+   synced the stale docs to the shipped app (requirements, design,
+   tasks, demo script, Devpost draft, checklist, README) and added a
+   treat-jar row to the wardrobe showing treats against the next
+   locked costume. Result: 28 of 28 tests pass, build green.
+2. Export/import progress as JSON (commit 31d53b8): a Settings
+   popover section to download progress as a JSON file and import it
+   back, with schema validation that rejects malformed files, wrong
+   app markers, unknown versions, and missing progress objects.
+   Result: 42 of 42 tests pass, build green.
+
+Credit cost for both runs is not readable from the local session
+files; the Kiro dashboard is authoritative. The dashboard on Nov 30
+read 0 credits used out of 50, resetting Nov 30, which conflicts
+with the CLI's own Nov 26 metering (about 1.26 credits for the
+review pass); see the credit discrepancy note above.
+
 ## What Kiro did
 
 ### 1. Spec-driven development

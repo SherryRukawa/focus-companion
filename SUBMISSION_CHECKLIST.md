@@ -35,6 +35,11 @@ Target: app done by Dec 2, submission filed Dec 3.
   tests pass, build passes; deployed Nov 30 (commits 8c13693 and
   45e66b7, cabin.jpg in repo at the new HEAD, Cloudflare auto-deploy
   triggered, live link checked Nov 30)
+- [x] Judge improvements done Nov 30 by Kiro agent sessions and
+  deployed: treat-jar progress indicator in the wardrobe
+  (commit 936822a, 28 of 28 tests) and export/import of progress as
+  JSON (commit 31d53b8, 42 of 42 tests); Devpost draft, KIRO_USAGE.md,
+  and README updated to match the shipped app
 - [x] Devpost draft updated Nov 30 to match the deployed app:
   English only, 9 costumes with tier 2 costs and functions, Kiro
   section records the Nov 30 tier 2 session

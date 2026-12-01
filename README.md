@@ -27,7 +27,10 @@ Try it live: https://focus-companion-eo2.pages.dev/
   (Deep work), plus custom lengths.
 - Pause, resume, reset, and automatic focus to break switching.
 - Treats and unlockable costumes, saved in localStorage. The wardrobe
-  opens as a modal and shows a live ghost preview for every costume.
+  opens as a modal and shows a live ghost preview for every costume,
+  plus a treat jar showing treats against the next locked costume.
+- Export and import your progress as a JSON file, so a new browser or
+  device does not wipe your treats and streak.
 - 28 day streak calendar and stats: sessions today, focus minutes
   today, total focus minutes, day streak, in a bottom progress bar.
 - English only. The Chinese toggle was removed Nov 29 at Sherry's request.

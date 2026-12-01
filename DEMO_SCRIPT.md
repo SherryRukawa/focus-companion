@@ -34,7 +34,9 @@ Open the sound panel and tap the rain sound for a second.
 Show the bottom progress bar, then tap the streak chip to open the
 28 day grid.
 Say: "Your streaks and totals live in your browser. No account, no
-server, no sign-up. Open it and focus."
+server, no sign-up. And your progress is yours to keep: export it as
+a file from Settings and import it anywhere, so a new browser never
+wipes your streak. Open it and focus."
 
 ## 2:00 - 2:30 How it was built
 Show the repo: the .kiro folder with specs, steering, and hooks.

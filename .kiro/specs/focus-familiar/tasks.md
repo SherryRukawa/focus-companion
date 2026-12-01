@@ -24,7 +24,7 @@ repo root for the live list.
   by Sherry (Builder ID, Free plan), review pass ran (35 findings, all
   must-fix and should-fix items applied), test file added, about 1.26
   credits used. See KIRO_USAGE.md for the full record.
-- [ ] 14. Deploy to Cloudflare Pages and record the live link
-- [ ] 15. Push the repo to GitHub (needs her GitHub sign-in)
+- [x] 14. Deploy to Cloudflare Pages and record the live link
+- [x] 15. Push the repo to GitHub (needs her GitHub sign-in)
 - [ ] 16. Record the demo video (under 3 minutes) from DEMO_SCRIPT.md
 - [ ] 17. Submit on Devpost before Dec 4, 2026, 2:00 PM PT

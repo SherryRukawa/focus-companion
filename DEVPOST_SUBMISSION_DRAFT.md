@@ -34,7 +34,9 @@ treats unlock new costumes: Pirate at 3, Chef at 5, Wizard at 8,
 Santa at 15, Snowman at 25, and Reindeer at 40. Costumes do things
 now: as Wizard you can extend a focus session by 5 minutes once per
 session, and as Vampire the room dims further after 9 PM. The wardrobe
-shows a live ghost preview for every costume.
+shows a live ghost preview for every costume, plus a treat jar that
+shows your treats against the next locked costume, so the next unlock
+is always visible.
 
 It is built for real study sessions. Presets cover my own format
 (60 focus, 10 break), the classic 25 and 5, deep work at 50 and 10, and
@@ -43,7 +45,9 @@ and session stats track progress. The app is English only, with
 ambient rain, fireplace, and forest sounds on or off, in a cozy cabin
 room with a twilight window, twinkling stars, and candlelight. There
 is no backend, no sign-in, and no account. Your data stays in your
-browser.
+browser. You can also export your progress as a JSON file and import
+it on another browser or device, so switching browsers no longer
+wipes your treats and streak.
 
 I built it because I study with a timer every morning, and I wanted the
 timer itself to feel like company. The ghost is that company, and its
@@ -77,6 +81,15 @@ Honest record, matching `KIRO_USAGE.md` in the repo:
   modal, ambient sounds) was built by Muse, not by a Kiro agent
   session, and spent no Kiro credits. It is recorded in `KIRO_USAGE.md`
   so the usage record stays honest.
+- Judge improvements, Nov 30, 2026, both real Kiro agent sessions
+  (Kiro CLI, signed in as sherryrukawa9): (1) doc sync plus a
+  treat-jar progress indicator in the wardrobe, showing treats
+  against the next locked costume; 28 of 28 tests pass, build green.
+  (2) Export and import of progress as a JSON file, so switching
+  browsers no longer wipes treats and streaks; 42 of 42 tests pass,
+  build green. Credit cost is not readable from the local session
+  files for either run; the Kiro dashboard is authoritative. Full
+  record in `KIRO_USAGE.md`.
 
 ## Category
 
@@ -91,4 +104,8 @@ Costume Contest
 - [x] Tier 2 Kiro agent session ran Nov 30; Kiro section above updated
 - [x] Redesign plus tier 2 deployed Nov 30 (commits 8c13693 and
   45e66b7, live at https://focus-companion-eo2.pages.dev/)
+- [x] Judge improvements deployed Nov 30: treat-jar progress
+  indicator in the wardrobe (commit 936822a, 28 of 28 tests) and
+  export/import of progress as JSON (commit 31d53b8, 42 of 42 tests);
+  Devpost draft and KIRO_USAGE.md updated to match
 - [ ] Description has no em dashes and uses the public name Sherry Rukawa
