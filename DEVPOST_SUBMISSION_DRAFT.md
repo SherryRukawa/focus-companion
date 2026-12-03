@@ -129,9 +129,10 @@ Costume Contest
 
 ## Checklist before filing
 
-- [ ] Channel link pushed live (commit 656195c is committed locally;
-  say push, then record so the footer shows in the video)
-- [ ] Demo video recorded from `DEMO_SCRIPT.md`, uploaded, link pasted above
+- [x] Channel link pushed live (pushed Dec 3, remote commit 99f90c6;
+  live footer verified: "Study with Sherry" links to her channel)
+- [x] Demo video recorded from `DEMO_SCRIPT.md`, uploaded public,
+  link pasted above (2:06, verified public Dec 3)
 - [x] Live link and repo link open in a logged-out browser (live site
   checked Dec 1: Focus Familiar loads, 60:00 timer, Witch costume,
   no sign-in; ghost, PWA, and share card verified live Nov 30)
