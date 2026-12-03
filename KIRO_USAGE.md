@@ -126,6 +126,32 @@ build green. Credit cost not readable from the local session files;
 the Kiro dashboard is authoritative (0 used out of 50, resets
 Dec 31, as read Nov 30 evening).
 
+## Channel link, Nov 30, 2026 (Kiro CLI session)
+
+At Sherry's ask, one Kiro agent session ran Nov 30 via `kiro-cli
+chat`: the footer now reads "Made by Sherry Rukawa for Kiroween
+2026. Study with Sherry", with the second phrase linking to her
+YouTube channel (https://www.youtube.com/channel/UCqvogfzWrrTyKkhNJf6AtPg/,
+new tab, noopener noreferrer), styled in muted gold to match the
+footer. New file `src/lib/footer.test.ts` (5 tests). Result: 70 of
+70 tests pass, build green. Credit cost not readable from the local
+session files; the Kiro dashboard is authoritative (0 used out of
+50, resets Dec 31, as read Nov 30 evening).
+
+## Share card layout fix, Dec 3, 2026 (Kiro CLI session)
+
+While building the demo video, the downloaded progress card showed
+a layout bug: the treats number, the progress line, and the Treats
+label overlapped the progress bar. One Kiro agent session ran Dec 3
+via `kiro-cli chat`: it tightened the row spacing, moved the bar
+down inside the panel, extracted the layout into a pure
+`cardLayout()` function, and added an overlap test. The session was
+interrupted by a connection reset before its final verification;
+Muse completed the test assertions and verified the result: 72 of
+72 tests pass, build green, and the regenerated card renders
+cleanly. Credit cost not readable from the local session files;
+the Kiro dashboard is authoritative.
+
 ## What Kiro did
 
 ### 1. Spec-driven development

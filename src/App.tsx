@@ -18,7 +18,7 @@ import {
   type Mode,
   type SavedState,
 } from './lib/store';
-import { ghostLabel, t } from './lib/i18n';
+import { ghostLabel, t, MAKER_CHANNEL_URL } from './lib/i18n';
 import { buildCardData, downloadShareCard, renderShareCard } from './lib/shareCard';
 import { ghostWrapClass, type GhostMood } from './lib/expressions';
 
@@ -558,7 +558,17 @@ export default function App() {
         </div>
 
         <footer>
-          <p>{t('madeBy')}</p>
+          <p>
+            {t('madeBy')}{' '}
+            <a
+              className="footer-link"
+              href={MAKER_CHANNEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('studyWithSherry')}
+            </a>
+          </p>
         </footer>
       </div>
 

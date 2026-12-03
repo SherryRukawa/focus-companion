@@ -1,7 +1,7 @@
 // English-only string table. The language toggle was removed at
 // Sherry's request, so there is no second locale anymore.
 
-const STRINGS = {
+export const STRINGS = {
   tagline: 'Your little companion for focused days.',
   focus: 'Focus',
   break: 'Break',
@@ -36,6 +36,7 @@ const STRINGS = {
   soundOff: 'Sound off',
   lateNight: 'Late night mode: the Vampire is on duty.',
   madeBy: 'Made by Sherry Rukawa for Kiroween 2026.',
+  studyWithSherry: 'Study with Sherry',
   sessionCount: 'Session',
   ofSessions: 'of today',
   sessions: 'sessions',
@@ -78,6 +79,10 @@ const STRINGS = {
 } as const;
 
 export type StringKey = keyof typeof STRINGS;
+
+/** Maker's public YouTube channel, linked from the footer. */
+export const MAKER_CHANNEL_URL =
+  'https://www.youtube.com/channel/UCqvogfzWrrTyKkhNJf6AtPg/';
 
 export function t(key: StringKey): string {
   return STRINGS[key];

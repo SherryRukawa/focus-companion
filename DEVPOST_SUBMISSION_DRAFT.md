@@ -9,7 +9,7 @@ it on Devpost herself.
 
 - Live app: https://focus-companion-eo2.pages.dev/
 - Public repo: https://github.com/SherryRukawa/focus-companion
-- Demo video: [PASTE YOUTUBE LINK HERE, unlisted is fine]
+- Demo video: [PASTE YOUTUBE LINK HERE. Kiroween rules require the video to be public on YouTube, under 3 minutes. Unlisted does not meet the rule.]
 - Devpost account: sherryrukawa9 (profile name HeChen Song; public
   creator name Sherry Rukawa)
 
@@ -38,6 +38,13 @@ shows a live ghost preview for every costume, plus a treat jar that
 shows your treats against the next locked costume, so the next unlock
 is always visible.
 
+The ghost feels alive, too. Its face changes with what you are doing:
+determined eyes while you focus, sleepy closed eyes with a floating Z
+on breaks, happy closed eyes with a blush when a treat lands, and a
+little jump with sparkles when a costume unlocks. Costumes have their
+own touches: the Wizard's hat tips when you use the extension, the
+Vampire's eyes glow after 9 PM, and Santa's hat bounces.
+
 It is built for real study sessions. Presets cover my own format
 (60 focus, 10 break), the classic 25 and 5, deep work at 50 and 10, and
 custom lengths, with pause, resume, and reset. A 28 day streak calendar
@@ -47,7 +54,11 @@ room with a twilight window, twinkling stars, and candlelight. There
 is no backend, no sign-in, and no account. Your data stays in your
 browser. You can also export your progress as a JSON file and import
 it on another browser or device, so switching browsers no longer
-wipes your treats and streak.
+wipes your treats and streak. Focus Familiar installs as an app on
+your phone or desktop and works offline, and the Share button in the
+stats bar downloads a focus card with your ghost, streak, focus
+minutes, treats, and progress to the next costume, ready to post or
+send to a study buddy.
 
 I built it because I study with a timer every morning, and I wanted the
 timer itself to feel like company. The ghost is that company, and its
@@ -90,6 +101,27 @@ Honest record, matching `KIRO_USAGE.md` in the repo:
   build green. Credit cost is not readable from the local session
   files for either run; the Kiro dashboard is authoritative. Full
   record in `KIRO_USAGE.md`.
+- Expressive ghost, Nov 30, 2026, real Kiro agent session (Kiro CLI):
+  phase faces (determined focus eyes, sleepy break eyes with a
+  floating Z, happy treat eyes with a blush), an unlock celebration
+  (jump plus sparkles, wardrobe auto-closes), and costume personality
+  (Wizard hat tip, Vampire glow after 9 PM, Santa hat bob), with
+  reduced-motion support; 50 of 50 tests pass, build green.
+- PWA support, Nov 30, 2026, two real Kiro agent sessions (Kiro CLI):
+  manifest, service worker, and PNG icons generated from the ghost
+  artwork, wired into the app so it installs and works offline; the
+  first session stopped on a model error before wiring, a focused
+  follow-up finished it; 57 of 57 tests pass, build green.
+- Shareable focus card, Nov 30, 2026, real Kiro agent session
+  (Kiro CLI): a Share chip downloads a 1200x675 PNG card (ghost,
+  streak, focus minutes, treats, next-costume progress) drawn from
+  the exact ghost SVG paths; 65 of 65 tests pass, build green.
+- Channel link, Nov 30, 2026, real Kiro agent session (Kiro CLI):
+  a "Study with Sherry" footer link to my YouTube channel; 70 of 70
+  tests pass, build green. Credit cost is not readable from the
+  local session files for these runs; the Kiro dashboard is
+  authoritative (fresh 50 for December, 0 used, resets Dec 31).
+  Full record in `KIRO_USAGE.md`.
 
 ## Category
 
@@ -97,10 +129,12 @@ Costume Contest
 
 ## Checklist before filing
 
+- [ ] Channel link pushed live (commit 656195c is committed locally;
+  say push, then record so the footer shows in the video)
 - [ ] Demo video recorded from `DEMO_SCRIPT.md`, uploaded, link pasted above
 - [x] Live link and repo link open in a logged-out browser (live site
-  checked Nov 30: Focus Familiar loads, 60:00 timer, Witch costume,
-  no sign-in)
+  checked Dec 1: Focus Familiar loads, 60:00 timer, Witch costume,
+  no sign-in; ghost, PWA, and share card verified live Nov 30)
 - [x] Tier 2 Kiro agent session ran Nov 30; Kiro section above updated
 - [x] Redesign plus tier 2 deployed Nov 30 (commits 8c13693 and
   45e66b7, live at https://focus-companion-eo2.pages.dev/)
@@ -108,4 +142,8 @@ Costume Contest
   indicator in the wardrobe (commit 936822a, 28 of 28 tests) and
   export/import of progress as JSON (commit 31d53b8, 42 of 42 tests);
   Devpost draft and KIRO_USAGE.md updated to match
-- [ ] Description has no em dashes and uses the public name Sherry Rukawa
+- [x] Expressive ghost, PWA, and share card deployed Nov 30 (commits
+  bdecea3, 0306fbd, e70afc9; 65 of 65 tests); judge re-review Dec 1:
+  44 of 50 (Impact 9, Kiro 9, Design 10, Innovation 9, Presentation 7)
+- [x] Description has no em dashes and uses the public name Sherry Rukawa
+  (checked Dec 1)

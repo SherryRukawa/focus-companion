@@ -955,6 +955,21 @@ html.reduced-motion .treat-jar-fill { transition: none; }
 
 footer { margin-top: 20px; text-align: center; color: var(--muted); font-size: 0.9rem; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
 
+/* Footer link: sits inside the muted footer line, warm gold on hover,
+   quiet underline. Not a bright call to action. */
+.footer-link {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 163, 92, 0.4);
+  text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.footer-link:hover {
+  color: var(--gold-bright);
+  text-decoration-color: var(--gold-bright);
+}
+
 /* ------------------------------------------------------------------ */
 /* Reduced motion: OS preference and the manual settings toggle.      */
 /* ------------------------------------------------------------------ */

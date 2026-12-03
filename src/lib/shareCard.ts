@@ -131,6 +131,34 @@ export async function downloadShareCard(
 // Canvas rendering, in the cabin palette from src/index.css.
 // ---------------------------------------------------------------------------
 
+/**
+ * Vertical layout of the stat rows and the progress block, kept as a
+ * pure function so tests can assert the bands never overlap. Row
+ * baselines are for the big serif numbers; each label shares its row.
+ * The treats row is the last one, so the progress line and bar must
+ * sit strictly below its text band.
+ */
+export interface CardLayout {
+  /** Baselines (alphabetic) of the four stat numbers, top to bottom. */
+  rowBaselines: number[];
+  /** Baseline of the "N of M treats to X" line. */
+  progressLineY: number;
+  /** Top edge of the progress bar. */
+  barY: number;
+  /** Bottom edge of the stat panel. */
+  panelBottom: number;
+}
+
+export function cardLayout(): CardLayout {
+  const rowBaselines = [200, 268, 336, 404];
+  return {
+    rowBaselines,
+    progressLineY: 452,
+    barY: 476,
+    panelBottom: 550,
+  };
+}
+
 const PALETTE = {
   walnut: '#241609',
   walnutDeep: '#17100b',
@@ -488,33 +516,34 @@ export function renderShareCard(data: ShareCardData): HTMLCanvasElement {
   ctx.fillText(data.costumeName, 270, 590);
   ctx.textAlign = 'left';
 
-  // Stat rows
+  // Stat rows. The row baselines come from the shared layout so the
+  // treats row never runs into the progress block below it.
   const rows: [string, string][] = [
     [`${data.streak} days`, 'Current streak'],
     [`${data.focusToday} min`, 'Focus today'],
     [`${Math.round(data.totalFocus / 60)} h`, 'Lifetime focus'],
     [`${data.treats}`, 'Treats'],
   ];
-  let y = 205;
-  for (const [num, label] of rows) {
+  const layout = cardLayout();
+  rows.forEach(([num, label], i) => {
+    const y = layout.rowBaselines[i];
     ctx.fillStyle = PALETTE.cream;
     ctx.font = `700 42px ${SERIF}`;
     ctx.fillText(num, 610, y);
     ctx.fillStyle = PALETTE.muted;
     ctx.font = `400 20px ${SANS}`;
     ctx.fillText(label, 830, y - 2);
-    y += 88;
-  }
+  });
 
   // Progress toward the next costume
-  const barY = 470;
+  const barY = layout.barY;
   if (data.next) {
     ctx.fillStyle = PALETTE.cream;
     ctx.font = `400 24px ${SANS}`;
     ctx.fillText(
       `${data.next.treatsHeld} of ${data.next.treatsNeeded} treats to ${data.next.name}`,
       610,
-      barY - 20,
+      layout.progressLineY,
     );
     ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
     roundRect(ctx, 610, barY, 460, 18, 9);
@@ -526,7 +555,7 @@ export function renderShareCard(data: ShareCardData): HTMLCanvasElement {
   } else {
     ctx.fillStyle = PALETTE.goldBright;
     ctx.font = `400 24px ${SANS}`;
-    ctx.fillText('All costumes unlocked', 610, barY - 12);
+    ctx.fillText('All costumes unlocked', 610, layout.progressLineY);
   }
 
   // Footer

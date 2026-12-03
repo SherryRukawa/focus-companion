@@ -49,10 +49,12 @@ Target: app done by Dec 2, submission filed Dec 3.
 - [ ] **4,000 Kiroween credits**: request submitted Nov 26, under review
   (up to about 48 business hours). The Didit ID check email arrives only
   after review; do the selfie plus government ID step when it lands.
-  Redeem any code by Dec 4, credits expire Dec 31. Free plan credits
-  (about 48.7 of 50 left) expire Nov 30, 2026.
+  Redeem any code by Dec 4, credits expire Dec 31. Free plan: fresh 50
+  credits for December, 0 used as of Nov 30 evening, resets Dec 31
+  (dashboard authoritative).
 - [ ] **Demo video**: record from `DEMO_SCRIPT.md`, under 3 minutes, upload
-  to YouTube (unlisted is fine), keep the link.
+  to YouTube and set it **public** (Kiroween rules require public, verified
+  on the Devpost page Dec 1), keep the link.
 - [ ] **Devpost submit** (before Dec 4, 2:00 PM PT): category Costume
   Contest. Needs: public GitHub repo link, working app link, description,
   demo video link, and the Kiro usage write-up (from `KIRO_USAGE.md`).

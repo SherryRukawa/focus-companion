@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { buildCardData, pngFileName, saveBlobAsDownload, type DownloadDom } from './shareCard.ts';
+import { buildCardData, cardLayout, pngFileName, saveBlobAsDownload, type DownloadDom } from './shareCard.ts';
 import { todayKey } from './store.ts';
 
 function daysAgo(n: number): string {
@@ -105,6 +105,78 @@ test('card data: streak counts today and consecutive days', () => {
   assert.equal(data.streak, 3);
   assert.equal(data.focusToday, 60);
   assert.equal(data.costumeId, 'pumpkin');
+});
+
+test('layout: treats row, progress line, and bar never overlap', () => {
+  const l = cardLayout();
+  const treatsBaseline = l.rowBaselines[l.rowBaselines.length - 1];
+
+  // Vertical bands each element occupies, measured generously from
+  // the font sizes used in renderShareCard: the 42px serif number
+  // reaches about 34px above its baseline, the 20px label about 18px
+  // above, the 24px progress line about 24px above and 6px below.
+  const treatsNumberTop = treatsBaseline - 34;
+  const treatsNumberBottom = treatsBaseline;
+  const labelBaseline = treatsBaseline - 2;
+  const labelTop = labelBaseline - 18;
+  const progressTop = l.progressLineY - 24;
+  const progressBottom = l.progressLineY + 6; // descender room
+  const barBottom = l.barY + 18;
+
+  // The treats texts sit strictly above the progress line.
+  assert.ok(
+    treatsNumberBottom < progressTop,
+    `treats number bottom ${treatsNumberBottom} must be above progress top ${progressTop}`,
+  );
+  assert.ok(
+    labelBaseline < progressTop,
+    `treats label baseline ${labelBaseline} must be above progress top ${progressTop}`,
+  );
+  // And they clear the stat row above them.
+  const prevBaseline = l.rowBaselines[l.rowBaselines.length - 2];
+  assert.ok(
+    treatsNumberTop > prevBaseline,
+    `treats number top ${treatsNumberTop} must clear the row above at ${prevBaseline}`,
+  );
+  assert.ok(
+    labelTop > prevBaseline,
+    `treats label top ${labelTop} must clear the row above at ${prevBaseline}`,
+  );
+  // The progress line sits strictly above the bar.
+  assert.ok(
+    progressBottom < l.barY,
+    `progress line bottom ${progressBottom} must be above bar top ${l.barY}`,
+  );
+  // Everything fits inside the stat panel.
+  assert.ok(barBottom < l.panelBottom, 'the progress bar must fit inside the panel');
+  // The rows themselves are evenly spaced and never touch each other.
+  for (let i = 1; i < l.rowBaselines.length; i++) {
+    assert.ok(
+      l.rowBaselines[i] - l.rowBaselines[i - 1] >= 68,
+      'stat rows must stay at least 68px apart',
+    );
+  }
+});
+
+test('layout: separation holds for every treats value the card can show', () => {
+  const l = cardLayout();
+  const treatsBaseline = l.rowBaselines[l.rowBaselines.length - 1];
+  const progressTop = l.progressLineY - 24;
+
+  for (const treats of [0, 3, 9, 40]) {
+    const data = buildCardData(state({ treats }), 'witch');
+    assert.ok(data.next, `treats=${treats} should still have a next goal`);
+    // The row text band only depends on the font, not the digits, so
+    // the separation must hold for every value, including wide ones.
+    assert.ok(
+      treatsBaseline < progressTop,
+      `treats row must clear the progress line at treats=${treats}`,
+    );
+    assert.ok(
+      l.progressLineY + 6 < l.barY,
+      `progress line must clear the bar at treats=${treats}`,
+    );
+  }
 });
 
 test('png file name uses the local date', () => {
