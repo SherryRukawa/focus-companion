@@ -122,6 +122,13 @@ Honest record, matching `KIRO_USAGE.md` in the repo:
   local session files for these runs; the Kiro dashboard is
   authoritative (fresh 50 for December, 0 used, resets Dec 31).
   Full record in `KIRO_USAGE.md`.
+- Share card layout fix, Dec 3, 2026, real Kiro agent session
+  (Kiro CLI): fixed an overlap in the progress card's treats row,
+  extracted the layout into a testable function, and added an
+  overlap test; the session hit a connection reset before its
+  final verification, and the remaining test assertions were
+  completed and verified after (72 of 72 tests pass, build green).
+  Full record in `KIRO_USAGE.md`.
 
 ## Category
 
