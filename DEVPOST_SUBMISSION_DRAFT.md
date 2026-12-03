@@ -9,7 +9,7 @@ it on Devpost herself.
 
 - Live app: https://focus-companion-eo2.pages.dev/
 - Public repo: https://github.com/SherryRukawa/focus-companion
-- Demo video: [PASTE YOUTUBE LINK HERE. Kiroween rules require the video to be public on YouTube, under 3 minutes. Unlisted does not meet the rule.]
+- Demo video: https://www.youtube.com/watch?v=hbQ6mdi7S1I (public on YouTube, 2:06, on the Mango~ channel; verified public Dec 3, 2026)
 - Devpost account: sherryrukawa9 (profile name HeChen Song; public
   creator name Sherry Rukawa)
 
